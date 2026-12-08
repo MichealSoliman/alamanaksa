@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="شعار شركة الأمانة لنقل العفش بالرياض">
+  <defs>
+    <linearGradient id="logo-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#7f1b36"/>
+      <stop offset="1" stop-color="#330914"/>
+    </linearGradient>
+    <linearGradient id="logo-gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fcd34d"/>
+      <stop offset="0.55" stop-color="#fbbf24"/>
+      <stop offset="1" stop-color="#d97706"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="16" fill="url(#logo-bg)"/>
+  <rect x="1.5" y="1.5" width="61" height="61" rx="14.5" fill="none" stroke="#fbbf24" stroke-opacity=".35" stroke-width="1.5"/>
+  <!-- Trust Shield -->
+  <path d="M32 8.5 50.5 15v14.8c0 11.7-7.8 20.3-18.5 25-10.7-4.7-18.5-13.3-18.5-25V15L32 8.5z" fill="#4f1022" fill-opacity=".65" stroke="url(#logo-gold)" stroke-width="2.4" stroke-linejoin="round"/>
+  <!-- Moving Box Emblem -->
+  <path d="M32 18.5 43.5 24v12.5L32 42 20.5 36.5V24z" fill="url(#logo-gold)"/>
+  <path d="M20.5 24 32 29.5 43.5 24M32 29.5V42" fill="none" stroke="#4f1022" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M26.2 21.2 37.8 26.8v4.2" fill="none" stroke="#fffbeb" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" opacity=".9"/>
+</svg>

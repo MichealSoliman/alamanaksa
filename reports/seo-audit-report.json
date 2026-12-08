@@ -1,0 +1,351 @@
+{
+  "generated": "2026-12-08T09:29:20.378Z",
+  "site": "https://alamanaksa.com",
+  "pagesScanned": 55,
+  "indexablePages": 53,
+  "summary": {
+    "errors": 1,
+    "warnings": 1,
+    "errorsByCheck": {
+      "placeholder": 1
+    },
+    "warningsByCheck": {
+      "placeholder": 1
+    }
+  },
+  "note": "Automated checks cover technical basics only. They do not prove content quality, search intent match or ranking potential.",
+  "pages": [
+    {
+      "url": "/",
+      "title": "شركة نقل عفش بالرياض | الأمانة لنقل وتغليف وتركيب الأثاث",
+      "words": 1040,
+      "inboundContextualLinks": 52
+    },
+    {
+      "url": "/about/",
+      "title": "من نحن | شركة الأمانة لنقل العفش بالرياض",
+      "words": 346,
+      "inboundContextualLinks": 2
+    },
+    {
+      "url": "/contact/",
+      "title": "تواصل معنا لطلب تسعيرة نقل عفش | الأمانة لنقل العفش",
+      "words": 202,
+      "inboundContextualLinks": 52
+    },
+    {
+      "url": "/faq/",
+      "title": "الأسئلة الشائعة عن الحجز والتسعير والنقل | الأمانة لنقل العفش",
+      "words": 352,
+      "inboundContextualLinks": 2
+    },
+    {
+      "url": "/privacy-policy/",
+      "title": "سياسة الخصوصية | شركة الأمانة لنقل العفش بالرياض",
+      "words": 263,
+      "inboundContextualLinks": 1
+    },
+    {
+      "url": "/terms-and-conditions/",
+      "title": "الشروط والأحكام | شركة الأمانة لنقل العفش بالرياض",
+      "words": 245,
+      "inboundContextualLinks": 3
+    },
+    {
+      "url": "/services/apartment-moving/",
+      "title": "نقل شقق بالرياض: خطة تناسب العمائر والمصاعد | الأمانة",
+      "words": 419,
+      "inboundContextualLinks": 11
+    },
+    {
+      "url": "/services/furniture-dismantling/",
+      "title": "فك العفش بالرياض: غرف النوم والدواليب والستائر | الأمانة",
+      "words": 412,
+      "inboundContextualLinks": 17
+    },
+    {
+      "url": "/services/furniture-installation/",
+      "title": "تركيب العفش بالرياض بعد النقل: غرف نوم ودواليب | الأمانة",
+      "words": 381,
+      "inboundContextualLinks": 14
+    },
+    {
+      "url": "/services/furniture-lifting/",
+      "title": "رفع العفش بالرياض بالونش إلى الأدوار العليا | الأمانة",
+      "words": 429,
+      "inboundContextualLinks": 13
+    },
+    {
+      "url": "/services/furniture-lowering/",
+      "title": "تنزيل العفش من الأدوار العليا بالرياض بأمان | الأمانة",
+      "words": 404,
+      "inboundContextualLinks": 9
+    },
+    {
+      "url": "/services/furniture-moving/",
+      "title": "نقل عفش داخل الرياض بين الأحياء | الأمانة لنقل العفش",
+      "words": 569,
+      "inboundContextualLinks": 15
+    },
+    {
+      "url": "/services/furniture-packing/",
+      "title": "تغليف العفش بالرياض بمواد مناسبة لكل قطعة | الأمانة",
+      "words": 476,
+      "inboundContextualLinks": 31
+    },
+    {
+      "url": "/services/furniture-storage/",
+      "title": "تخزين العفش بالرياض: تجهيز وتغليف وجرد | الأمانة",
+      "words": 406,
+      "inboundContextualLinks": 23
+    },
+    {
+      "url": "/services/heavy-furniture-moving/",
+      "title": "نقل الأثاث الثقيل بالرياض: خزائن وثلاجات ورخام | الأمانة",
+      "words": 366,
+      "inboundContextualLinks": 14
+    },
+    {
+      "url": "/services/",
+      "title": "خدمات نقل العفش بالرياض: تغليف وفك وتركيب وتخزين | الأمانة",
+      "words": 340,
+      "inboundContextualLinks": 26
+    },
+    {
+      "url": "/services/kitchen-dismantling-installation/",
+      "title": "فك وتركيب المطابخ بالرياض عند الانتقال | الأمانة",
+      "words": 433,
+      "inboundContextualLinks": 9
+    },
+    {
+      "url": "/services/office-moving/",
+      "title": "نقل مكاتب بالرياض وأثاث الشركات بأقل توقف للعمل | الأمانة",
+      "words": 346,
+      "inboundContextualLinks": 6
+    },
+    {
+      "url": "/services/villa-moving/",
+      "title": "نقل فلل بالرياض: خطة عمل لعدة طوابق وغرف | الأمانة",
+      "words": 393,
+      "inboundContextualLinks": 12
+    },
+    {
+      "url": "/areas/al-aziziyah/",
+      "title": "نقل عفش حي العزيزية بالرياض | نقل من جنوب الرياض لشمالها",
+      "words": 436,
+      "inboundContextualLinks": 6
+    },
+    {
+      "url": "/areas/al-hamra/",
+      "title": "نقل عفش حي الحمراء بالرياض | تغليف ونقل بين أحياء الشرق",
+      "words": 418,
+      "inboundContextualLinks": 7
+    },
+    {
+      "url": "/areas/al-malqa/",
+      "title": "نقل عفش حي الملقا بالرياض | تغليف وحماية الأثاث الفاخر",
+      "words": 410,
+      "inboundContextualLinks": 9
+    },
+    {
+      "url": "/areas/al-narjis/",
+      "title": "نقل عفش حي النرجس بالرياض | خدمات نقل وتغليف الأثاث",
+      "words": 471,
+      "inboundContextualLinks": 8
+    },
+    {
+      "url": "/areas/al-naseem/",
+      "title": "نقل عفش حي النسيم بالرياض | تنزيل ونقل الشقق بالدرج",
+      "words": 423,
+      "inboundContextualLinks": 9
+    },
+    {
+      "url": "/areas/al-olaya/",
+      "title": "نقل عفش حي العليا بالرياض | نقل شقق ومكاتب وسط المدينة",
+      "words": 393,
+      "inboundContextualLinks": 8
+    },
+    {
+      "url": "/areas/al-rawdah/",
+      "title": "نقل عفش حي الروضة بالرياض | نقل الأثاث الخشبي الثقيل",
+      "words": 417,
+      "inboundContextualLinks": 7
+    },
+    {
+      "url": "/areas/al-rimal/",
+      "title": "نقل عفش حي الرمال بالرياض | النقل إلى المخططات الجديدة",
+      "words": 427,
+      "inboundContextualLinks": 7
+    },
+    {
+      "url": "/areas/al-sahafa/",
+      "title": "نقل عفش حي الصحافة بالرياض | نقل شقق وفلل وتغليف",
+      "words": 400,
+      "inboundContextualLinks": 8
+    },
+    {
+      "url": "/areas/al-shifa/",
+      "title": "نقل عفش حي الشفا بالرياض | نقل جزئي وغرف محددة",
+      "words": 396,
+      "inboundContextualLinks": 5
+    },
+    {
+      "url": "/areas/al-sulaymaniyah/",
+      "title": "نقل عفش حي السليمانية بالرياض | نقل وتخزين أثناء الترميم",
+      "words": 414,
+      "inboundContextualLinks": 7
+    },
+    {
+      "url": "/areas/al-yasmin/",
+      "title": "نقل عفش حي الياسمين بالرياض | نقل أثاث الأسر والفلل",
+      "words": 412,
+      "inboundContextualLinks": 8
+    },
+    {
+      "url": "/areas/",
+      "title": "نقل عفش في أحياء الرياض: الشمال والوسط والشرق والجنوب",
+      "words": 339,
+      "inboundContextualLinks": 14
+    },
+    {
+      "url": "/cities/",
+      "title": "نقل عفش خارج الرياض إلى مدن المملكة | الأمانة لنقل العفش",
+      "words": 473,
+      "inboundContextualLinks": 25
+    },
+    {
+      "url": "/cities/riyadh-to-abha/",
+      "title": "نقل عفش من الرياض إلى أبها | تغليف مقاوم للمطر والضباب",
+      "words": 386,
+      "inboundContextualLinks": 10
+    },
+    {
+      "url": "/cities/riyadh-to-buraydah/",
+      "title": "نقل عفش من الرياض إلى بريدة | نقل بيوت العائلات الكبيرة",
+      "words": 357,
+      "inboundContextualLinks": 10
+    },
+    {
+      "url": "/cities/riyadh-to-dammam/",
+      "title": "نقل عفش من الرياض إلى الدمام | نقل منظم للأسر والموظفين",
+      "words": 388,
+      "inboundContextualLinks": 10
+    },
+    {
+      "url": "/cities/riyadh-to-hail/",
+      "title": "نقل عفش من الرياض إلى حائل | تخطيط النقل في الشتاء",
+      "words": 374,
+      "inboundContextualLinks": 10
+    },
+    {
+      "url": "/cities/riyadh-to-jeddah/",
+      "title": "نقل عفش من الرياض إلى جدة | تغليف يحمي من الرطوبة",
+      "words": 428,
+      "inboundContextualLinks": 10
+    },
+    {
+      "url": "/cities/riyadh-to-khobar/",
+      "title": "نقل عفش من الرياض إلى الخبر | مجمعات سكنية وشقق مرتفعة",
+      "words": 400,
+      "inboundContextualLinks": 10
+    },
+    {
+      "url": "/cities/riyadh-to-madinah/",
+      "title": "نقل عفش من الرياض إلى المدينة المنورة | حماية من الحرارة",
+      "words": 366,
+      "inboundContextualLinks": 10
+    },
+    {
+      "url": "/cities/riyadh-to-makkah/",
+      "title": "نقل عفش من الرياض إلى مكة المكرمة | تخطيط حسب المواسم",
+      "words": 405,
+      "inboundContextualLinks": 10
+    },
+    {
+      "url": "/cities/riyadh-to-taif/",
+      "title": "نقل عفش من الرياض إلى الطائف | تثبيت الحمولة للطرق الجبلية",
+      "words": 391,
+      "inboundContextualLinks": 10
+    },
+    {
+      "url": "/blog/apartment-to-apartment-moving/",
+      "title": "نصائح نقل العفش من شقة إلى شقة: المصعد والدرج والجيران",
+      "words": 516,
+      "inboundContextualLinks": 6
+    },
+    {
+      "url": "/blog/bedroom-dismantling-assembly/",
+      "title": "طريقة فك وتركيب غرف النوم بدون تلف: دليل خطوة بخطوة",
+      "words": 566,
+      "inboundContextualLinks": 5
+    },
+    {
+      "url": "/blog/furniture-lifting-guide/",
+      "title": "متى تحتاج ونش لرفع الأثاث أو تنزيله؟ دليل قبل الحجز",
+      "words": 521,
+      "inboundContextualLinks": 6
+    },
+    {
+      "url": "/blog/furniture-moving-checklist/",
+      "title": "قائمة تجهيزات نقل العفش: خطة من 4 أسابيع حتى يوم النقل",
+      "words": 506,
+      "inboundContextualLinks": 14
+    },
+    {
+      "url": "/blog/furniture-moving-cost-riyadh/",
+      "title": "كم تكلفة نقل العفش بالرياض؟ العوامل التي تحدد السعر",
+      "words": 581,
+      "inboundContextualLinks": 5
+    },
+    {
+      "url": "/blog/furniture-moving-tips/",
+      "title": "نصائح نقل العفش بدون تلف: 12 خطأ شائعًا وكيف تتجنبها",
+      "words": 506,
+      "inboundContextualLinks": 8
+    },
+    {
+      "url": "/blog/furniture-storage-tips/",
+      "title": "طريقة تخزين الأثاث بأمان لفترة قصيرة أو طويلة",
+      "words": 530,
+      "inboundContextualLinks": 5
+    },
+    {
+      "url": "/blog/how-to-pack-furniture/",
+      "title": "طريقة تغليف الأثاث قبل النقل: المواد والخطوات لكل قطعة",
+      "words": 583,
+      "inboundContextualLinks": 20
+    },
+    {
+      "url": "/blog/",
+      "title": "مدونة نقل العفش: أدلة التغليف والتخزين والتكاليف | الأمانة",
+      "words": 375,
+      "inboundContextualLinks": 10
+    },
+    {
+      "url": "/blog/moving-between-saudi-cities/",
+      "title": "كيفية نقل العفش بين المدن السعودية: دليل التجهيز الكامل",
+      "words": 514,
+      "inboundContextualLinks": 11
+    },
+    {
+      "url": "/blog/moving-heavy-furniture/",
+      "title": "كيفية نقل الأثاث الثقيل بأمان: الثلاجة والخزائن والرخام",
+      "words": 526,
+      "inboundContextualLinks": 5
+    }
+  ],
+  "issues": [
+    {
+      "level": "error",
+      "check": "placeholder",
+      "page": "/contact/",
+      "msg": "Placeholder business data on page: [TODO: البريد الإلكتروني] ; href=\"mailto:TODO_EMAIL\""
+    },
+    {
+      "level": "warning",
+      "check": "placeholder",
+      "page": "site.config.js",
+      "msg": "business.hasOwnStorage unknown — confirm storage facility details before launch"
+    }
+  ]
+}

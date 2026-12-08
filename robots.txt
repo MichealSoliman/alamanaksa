@@ -1,0 +1,5 @@
+# Al Amanah Furniture Moving Riyadh
+User-agent: *
+Allow: /
+
+Sitemap: https://alamanaksa.com/sitemap.xml

@@ -1,0 +1,3 @@
+# This site does not sell advertising inventory. No authorized sellers are listed.
+# If you later join an ad network, add its record lines here, e.g.:
+# google.com, pub-0000000000000000, DIRECT, f08c47fec0942fa0

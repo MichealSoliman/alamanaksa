@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="شعار شركة الأمانة لنقل العفش بالرياض">
+  <defs>
+    <linearGradient id="bg-grad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#65152b"/>
+      <stop offset="1" stop-color="#330914"/>
+    </linearGradient>
+    <linearGradient id="gold-grad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fcd34d"/>
+      <stop offset="1" stop-color="#d97706"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="16" fill="url(#bg-grad)"/>
+  <rect x="2" y="2" width="60" height="60" rx="14" fill="none" stroke="#fbbf24" stroke-opacity=".28" stroke-width="1.5"/>
+  <!-- Shield representing Al-Amanah (Trust & Safety) -->
+  <path d="M32 9 50 15.5v14.2c0 11.4-7.6 19.8-18 24.3-10.4-4.5-18-12.9-18-24.3V15.5L32 9z" fill="none" stroke="url(#gold-grad)" stroke-width="2.5" stroke-linejoin="round"/>
+  <!-- Isometric Moving Box inside the shield -->
+  <path d="M32 18.5 43.5 24v12.5L32 42 20.5 36.5V24z" fill="url(#gold-grad)"/>
+  <path d="M20.5 24 32 29.5 43.5 24M32 29.5V42" fill="none" stroke="#4f1022" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M26.2 21.2 37.8 26.8v4.2" fill="none" stroke="#fffbeb" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" opacity=".85"/>
+</svg>

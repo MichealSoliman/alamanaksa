@@ -1,0 +1,1 @@
+window.SITE_CONFIG={"tracking":{"gtmId":"","ga4Id":"","googleSiteVerification":"","requireConsent":true},"contactForm":{"endpoint":""},"business":{"whatsapp":"966553943789"}};

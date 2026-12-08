@@ -1,0 +1,9 @@
+/* TEAM */
+Business: شركة الأمانة لنقل العفش بالرياض
+Site: https://alamanaksa.com
+Language: Arabic (ar-SA), RTL
+
+/* SITE */
+Last update: 2026-12-08
+Standards: HTML5, CSS3, schema.org JSON-LD
+Components: Tailwind CSS (build-time), vanilla JavaScript
