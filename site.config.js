@@ -24,7 +24,7 @@ module.exports = {
     phone: '+966553943789', // 0553943789
     // WhatsApp number in international format WITHOUT "+" or spaces, e.g. 9665XXXXXXXX
     whatsapp: '966553943789', // 0553943789
-    email: 'TODO_EMAIL',
+    email: null, // no business email yet (owner, 2026-12-09) — the email line is hidden; set a real address to show it
 
     // Only fill if the business has a real premises customers can visit or that appears on
     // its Google Business Profile. Leave as null for a service-area business.
@@ -40,7 +40,7 @@ module.exports = {
     sameAs: [],
 
     // Does the business really operate a storage facility? Controls wording on the storage page.
-    hasOwnStorage: null, // true | false | null (unknown → neutral wording + launch blocker)
+    hasOwnStorage: true, // owner confirmed 2026-12-09: own warehouse (location/size not published) // true | false | null (unknown → neutral wording + launch blocker)
   },
 
   tracking: {

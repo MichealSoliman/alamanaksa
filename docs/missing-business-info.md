@@ -10,9 +10,9 @@ Placeholders are **never** written into structured data (JSON-LD).
 | `siteUrl` — final domain (choose www or non-www) | canonicals, sitemaps, OG, `.htaccess` redirects | ✅ https://alamanaksa.com |
 | `business.phone` | header button, mobile call bar, footer, contact page, JSON-LD | ✅ 0553943789 |
 | `business.whatsapp` | all WhatsApp buttons, contact form, floating button | ✅ 0553943789 |
-| `business.email` | contact page, `security.txt`, JSON-LD | ❌ TODO |
+| `business.email` | contact page, `security.txt`, JSON-LD | ➖ none yet (2026-12-09) — line hidden, security.txt points to /contact/ |
 | `business.commercialRegistration` | footer (shown only when real) | ❌ TODO |
-| `business.hasOwnStorage` | storage page wording / confirmation | ❌ unknown |
+| `business.hasOwnStorage` | storage page wording / confirmation | ✅ true (own warehouse; location/size not published) |
 
 ## Optional — only if real
 

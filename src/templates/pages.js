@@ -4,6 +4,7 @@
 const C = require('./components.js');
 const services = require('../content/services.js');
 const neighborhoods = require('../content/neighborhoods.js');
+const regions = require('../content/regions.js');
 const routes = require('../content/routes.js');
 const posts = require('../content/posts.js');
 const core = require('../content/core.js');
@@ -15,6 +16,8 @@ const { CATEGORIES } = posts;
 const svc = (slug) => services.find((s) => s.slug === slug);
 const hood = (slug) => neighborhoods.find((n) => n.slug === slug);
 const post = (slug) => posts.find((p) => p.slug === slug);
+/** Region hub page for a district sector (null for sectors without a hub, e.g. centre). */
+const regionOf = (sector) => regions.find((r) => r.sector === sector) || null;
 const must = (x, what) => { if (!x) throw new Error(`Unknown reference: ${what}`); return x; };
 
 const HOME = { name: 'الرئيسية', path: '/' };
@@ -48,7 +51,9 @@ function home() {
   const h = core.home;
   const sectorBlocks = Object.entries(SECTORS).map(([key, label]) => {
     const list = neighborhoods.filter((n) => n.sector === key);
-    return `<div class="rounded-2xl border border-slate-200/90 bg-white p-6 shadow-sm"><h3 class="mb-4 text-lg font-extrabold text-brand-900">${label}</h3><ul class="flex flex-wrap gap-2.5">${list
+    const r = regionOf(key);
+    const heading = r ? `<a href="/areas/${r.slug}/" class="hover:text-accent-600">نقل عفش ${label}</a>` : label;
+    return `<div class="rounded-2xl border border-slate-200/90 bg-white p-6 shadow-sm"><h3 class="mb-4 text-lg font-extrabold text-brand-900">${heading}</h3><ul class="flex flex-wrap gap-2.5">${list
       .map((n) => `<li><a href="/areas/${n.slug}/" class="inline-block rounded-full border border-slate-200 bg-slate-50/70 px-4 py-1.5 text-sm font-bold text-brand-700 transition-all duration-150 hover:-translate-y-0.5 hover:border-accent-400 hover:bg-amber-50 hover:text-brand-900 hover:shadow-sm">حي ${n.name}</a></li>`).join('')}</ul></div>`;
   }).join('');
 
@@ -103,7 +108,8 @@ function home() {
   <h2 id="areas-title" class="text-2xl md:text-4xl">نقل العفش بين أحياء الرياض</h2>
   <p class="mt-3 max-w-3xl text-lg leading-8 text-slate-600">${h.areasText}</p>
   <div class="mt-10 grid gap-6 md:grid-cols-2">${sectorBlocks}</div>
-  <a href="/areas/" class="btn-ghost mt-10">${icon('pin', 'h-5 w-5')}دليل أحياء الرياض</a>
+  <p class="mt-8 text-slate-700">ونخدم كذلك أحياء <a href="/areas/west-riyadh/" class="font-bold text-brand-700 underline decoration-accent-400 underline-offset-4 hover:text-brand-900">غرب الرياض</a> مثل ظهرة لبن والسويدي والعريجاء.</p>
+  <a href="/areas/" class="btn-ghost mt-8">${icon('pin', 'h-5 w-5')}دليل أحياء الرياض</a>
 </div></section>
 
 <section class="section" aria-labelledby="intercity-title"><div class="container">
@@ -178,8 +184,9 @@ function neighborhoodsIndex() {
     const list = neighborhoods.filter((n) => n.sector === key);
     return `<section aria-labelledby="sec-${key}" class="mt-12 first:mt-0"><h2 id="sec-${key}" class="mb-6 text-2xl">أحياء ${label}</h2>${C.cardGrid(list.map((n) => ({ href: `/areas/${n.slug}/`, title: `نقل عفش حي ${n.name}`, text: n.lead.split('.')[0] + '.', icon: 'pin' })))}</section>`;
   }).join('');
+  const regionGrid = `<section aria-labelledby="sec-regions" class="mb-14"><h2 id="sec-regions" class="mb-6 text-2xl">نقل العفش حسب جهات الرياض</h2>${C.cardGrid(regions.map((r) => ({ href: `/areas/${r.slug}/`, title: `نقل عفش ${r.name}`, text: r.lead.split('.')[0] + '.', icon: 'route' })), 'sm:grid-cols-2 lg:grid-cols-4')}</section>`;
   const body = `${C.hero({ h1: p.h1, lead: p.lead, crumbs })}
-<div class="section"><div class="container">${groups}
+<div class="section"><div class="container">${regionGrid}${groups}
   <div class="prose-ar mt-14">${p.body}</div>
 </div></div>
 ${C.ctaBlock()}`;
@@ -188,12 +195,17 @@ ${C.ctaBlock()}`;
 
 function neighborhoodPage(n) {
   const path = `/areas/${n.slug}/`;
+  const region = regionOf(n.sector);
+  // Breadcrumb mirrors URL depth (audit rule); the region hub is linked from the sidebar instead.
   const crumbs = [HOME, HOODS, { name: `حي ${n.name}`, path }];
   const nearby = neighborhoods.filter((x) => x.sector === n.sector && x.slug !== n.slug);
   const main = `${C.contentBody(n.sections)}
 <h2 class="mb-6 mt-12 text-2xl md:text-[1.75rem]">خدماتنا لسكان حي ${esc(n.name)}</h2>
 ${C.cardGrid(n.services.map((x) => { const s = must(svc(x), x); return { href: `/services/${s.slug}/`, title: s.name, text: s.card, icon: s.icon }; }), 'sm:grid-cols-2')}`;
-  const aside = sidebar(`أحياء أخرى في ${SECTORS[n.sector]}`, nearby.map((x) => ({ href: `/areas/${x.slug}/`, text: `نقل عفش حي ${x.name}` })));
+  const aside = sidebar(`أحياء أخرى في ${SECTORS[n.sector]}`, [
+    ...(region ? [{ href: `/areas/${region.slug}/`, text: `نقل عفش ${region.name}` }] : []),
+    ...nearby.map((x) => ({ href: `/areas/${x.slug}/`, text: `نقل عفش حي ${x.name}` })),
+  ]);
   const body = `${C.hero({ h1: n.h1, lead: n.lead, crumbs, eyebrow: SECTORS[n.sector], waText: `السلام عليكم، أرغب في تسعيرة نقل عفش من/إلى حي ${n.name}.` })}
 ${twoCol(main, aside)}
 ${C.faqBlock(n.faqs, `أسئلة عن نقل العفش في حي ${n.name}`)}
@@ -209,6 +221,40 @@ ${C.ctaBlock(`نقل عفشك من أو إلى حي ${n.name}`, undefined, `ال
       provider: { '@id': `${SITE}/#business` },
       areaServed: { '@type': 'Place', name: `حي ${n.name}، الرياض`, containedInPlace: { '@type': 'City', name: 'الرياض' } },
     }, C.faqNode(path, n.faqs)],
+  };
+}
+
+/* ================================================================= REGION HUBS */
+function regionPage(r) {
+  const path = `/areas/${r.slug}/`;
+  const crumbs = [HOME, HOODS, { name: r.name, path }];
+  const districts = neighborhoods.filter((n) => n.sector === r.sector);
+  const districtBlock = districts.length
+    ? `<h2 class="mb-6 mt-12 text-2xl md:text-[1.75rem]">أحياء ${esc(r.name)} التي نخدمها</h2>
+${C.cardGrid(districts.map((n) => ({ href: `/areas/${n.slug}/`, title: `نقل عفش حي ${n.name}`, text: n.lead.split('.')[0] + '.', icon: 'pin' })), 'sm:grid-cols-2')}`
+    : '';
+  const examples = r.examples && r.examples.length
+    ? `<p class="mt-6 rounded-xl border border-slate-200 bg-slate-50 p-5 leading-8 text-slate-700">من الأحياء التي نخدمها في ${esc(r.name)}: ${r.examples.map((x) => `<strong>${esc(x)}</strong>`).join('، ')}، وغيرها. إن لم تجد حيك، أرسل موقعه عبر واتساب.</p>`
+    : '';
+  const main = `${C.contentBody(r.sections)}${examples}${districtBlock}
+<h2 class="mb-6 mt-12 text-2xl md:text-[1.75rem]">خدمات مطلوبة في ${esc(r.name)}</h2>
+${C.cardGrid(r.services.map((x) => { const s = must(svc(x), x); return { href: `/services/${s.slug}/`, title: s.name, text: s.card, icon: s.icon }; }), 'sm:grid-cols-2')}`;
+  const aside = sidebar('جهات أخرى في الرياض', regions.filter((x) => x.slug !== r.slug).map((x) => ({ href: `/areas/${x.slug}/`, text: `نقل عفش ${x.name}` })));
+  const body = `${C.hero({ h1: r.h1, lead: r.lead, crumbs, eyebrow: 'جهات الرياض', waText: `السلام عليكم، أرغب في تسعيرة نقل عفش في ${r.name}.` })}
+${twoCol(main, aside)}
+${C.faqBlock(r.faqs, `أسئلة عن نقل العفش في ${r.name}`)}
+${C.relatedBlock([
+    { title: 'أدلة مفيدة', links: r.posts.map((x) => { const p = must(post(x), x); return { href: `/blog/${p.slug}/`, text: p.h1 }; }) },
+    { title: 'تصفح المزيد', links: [{ href: '/areas/', text: 'دليل أحياء الرياض' }, { href: '/services/', text: 'جميع خدماتنا' }, { href: '/cities/', text: 'نقل العفش خارج الرياض' }] },
+  ])}
+${C.ctaBlock(`نقل عفشك في ${r.name}`, undefined, `السلام عليكم، أرغب في تسعيرة نقل عفش في ${r.name}.`)}`;
+  return {
+    path, title: r.title, description: r.description, body, crumbs,
+    schema: [{
+      '@type': 'Service', '@id': `${abs(path)}#service`, name: r.keyword, serviceType: 'نقل العفش', url: abs(path),
+      provider: { '@id': `${SITE}/#business` },
+      areaServed: { '@type': 'Place', name: `${r.name}`, containedInPlace: { '@type': 'City', name: 'الرياض' } },
+    }, C.faqNode(path, r.faqs)],
   };
 }
 
@@ -234,9 +280,9 @@ function routePage(r) {
   const path = `/cities/${r.slug}/`;
   const crumbs = [HOME, INTER, { name: `من الرياض إلى ${r.city}`, path }];
   const confirm = `<div class="mt-12 rounded-2xl border border-slate-200 bg-slate-50 p-6">
-  <h2 class="text-xl">ما الذي نؤكده معك قبل التحميل؟</h2>
-  <ul class="mt-4 grid gap-2 sm:grid-cols-2">${['موعد التحميل في الرياض', 'موعد التسليم المتوقع في ' + r.city, 'عنوان التسليم وشخص الاستقبال', 'ما يشمله العرض: تغليف، فك، تركيب', 'قائمة الجرد بالقطع والكراتين', 'طريقة التواصل أثناء الرحلة']
-    .map((x) => `<li class="flex items-center gap-2">${icon('check', 'h-5 w-5 text-accent-600')}${esc(x)}</li>`).join('')}</ul>
+  <h2 class="text-xl">قبل التحميل إلى ${esc(r.city)}: ما نتفق عليه معك</h2>
+  <ul class="mt-4 grid gap-2 sm:grid-cols-2">${r.prep
+    .map((x) => `<li class="flex items-start gap-2">${icon('check', 'mt-1 h-5 w-5 shrink-0 text-accent-600')}${esc(x)}</li>`).join('')}</ul>
 </div>`;
   const others = routes.filter((x) => x.slug !== r.slug);
   const aside = sidebar('وجهات أخرى', others.map((x) => ({ href: `/cities/${x.slug}/`, text: `من الرياض إلى ${x.city}` })));
@@ -313,7 +359,9 @@ function contactPage() {
   const p = core.contact;
   const crumbs = [HOME, { name: p.crumb, path: p.path }];
   const endpoint = C.config.contactForm.endpoint;
-  const email = isReal(B.email) ? B.email : '[TODO: البريد الإلكتروني]';
+  // No email line at all until the business has a real address (owner, 2026-12-09: none yet).
+  const email = isReal(B.email)
+    ? `<li><a class="flex gap-3 font-bold text-brand-700 hover:text-brand-900" href="mailto:${esc(B.email)}">${icon('mail', 'h-6 w-6 shrink-0 text-accent-600')}<span dir="ltr">${esc(B.email)}</span></a></li>` : '';
   const addr = B.address && isReal(B.address.street)
     ? `<li class="flex gap-3">${icon('pin', 'h-6 w-6 shrink-0 text-accent-600')}<span>${esc([B.address.street, B.address.district, B.address.city].filter(Boolean).join('، '))}</span></li>` : '';
   const hours = isReal(B.hours) ? `<li class="flex gap-3">${icon('clock', 'h-6 w-6 shrink-0 text-accent-600')}<span>${esc(B.hours)}</span></li>` : '';
@@ -327,8 +375,7 @@ function contactPage() {
     <ul class="mt-6 space-y-5 text-lg">
       <li><a class="flex gap-3 font-bold text-brand-700 hover:text-brand-900" href="${C.phoneHref}" data-track="phone">${icon('phone', 'h-6 w-6 shrink-0 text-accent-600')}<span dir="ltr">${esc(C.phoneLabel)}</span></a></li>
       <li><a class="flex gap-3 font-bold text-brand-700 hover:text-brand-900" href="${C.waHref()}" rel="noopener" data-track="whatsapp">${icon('whatsapp', 'h-6 w-6 shrink-0 text-accent-600')}<span>محادثة واتساب</span></a></li>
-      <li><a class="flex gap-3 font-bold text-brand-700 hover:text-brand-900" href="mailto:${esc(B.email)}">${icon('mail', 'h-6 w-6 shrink-0 text-accent-600')}<span dir="ltr">${esc(email)}</span></a></li>
-      ${addr}${hours}
+      ${email}${addr}${hours}
     </ul>
     <div class="prose-ar mt-10">${p.aside}</div>
   </div>
@@ -379,6 +426,7 @@ function allPages() {
     { group: 'services', ...servicesIndex() },
     ...services.map((s) => ({ group: 'services', keyword: s.keyword, ...servicePage(s) })),
     { group: 'neighborhoods', ...neighborhoodsIndex() },
+    ...regions.map((r) => ({ group: 'neighborhoods', keyword: r.keyword, ...regionPage(r) })),
     ...neighborhoods.map((n) => ({ group: 'neighborhoods', keyword: n.keyword, ...neighborhoodPage(n) })),
     { group: 'intercity', ...intercityHub() },
     ...routes.map((r) => ({ group: 'intercity', keyword: r.keyword, ...routePage(r) })),

@@ -38,6 +38,7 @@ const { iconPNG, ogImage, icoFromPNGs } = require('./lib/icons.js');
 const C = require('../src/templates/components.js');
 const services = require('../src/content/services.js');
 const neighborhoods = require('../src/content/neighborhoods.js');
+const regions = require('../src/content/regions.js');
 const routes = require('../src/content/routes.js');
 const posts = require('../src/content/posts.js');
 const core = require('../src/content/core.js');
@@ -131,7 +132,8 @@ Sitemap: ${SITE}/sitemap.xml
 `);
 
 const expires = new Date(config.contentDate); expires.setFullYear(expires.getFullYear() + 1);
-const secContact = C.isReal(config.business.email) ? `mailto:${config.business.email}` : 'mailto:TODO_EMAIL';
+// RFC 9116 accepts an https URI as Contact; use the contact page until a real email exists.
+const secContact = C.isReal(config.business.email) ? `mailto:${config.business.email}` : `${SITE}/contact/`;
 const security = `Contact: ${secContact}
 Expires: ${expires.toISOString().replace(/\.\d+Z$/, 'Z')}
 Preferred-Languages: ar, en
@@ -282,6 +284,7 @@ add('/blog/', { type: 'directory', ...pick(core.blogIndex), intent: 'information
 for (const k of ['about', 'contact', 'faq', 'privacy', 'terms']) add(core[k].path, { type: 'trust/legal', ...pick(core[k]), intent: k === 'contact' ? 'transactional' : 'navigational / trust' });
 services.forEach((s) => add(`/services/${s.slug}/`, { type: 'service', ...pick(s), intent: 'commercial (specific service)' }));
 neighborhoods.forEach((n) => add(`/areas/${n.slug}/`, { type: 'neighborhood', ...pick(n), intent: 'commercial-local', note: n.rationale }));
+regions.forEach((r) => add(`/areas/${r.slug}/`, { type: 'region-hub', ...pick(r), intent: 'commercial-local (region)', note: r.rationale }));
 routes.forEach((r) => add(`/cities/${r.slug}/`, { type: 'intercity-route', ...pick(r), intent: 'commercial (route)', note: r.rationale }));
 posts.forEach((p) => add(`/blog/${p.slug}/`, { type: 'blog-article', ...pick(p), intent: 'informational' }));
 function pick(o) { return { keyword: o.keyword || '', secondary: o.secondary || [] }; }

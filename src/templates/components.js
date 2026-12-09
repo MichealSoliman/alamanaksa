@@ -105,15 +105,23 @@ const FOOTER_SERVICES = [
   ['/services/furniture-installation/', 'تركيب الأثاث'],
   ['/services/furniture-storage/', 'تخزين العفش'],
   ['/services/furniture-lifting/', 'رفع العفش بالونش'],
+  // All 12 services are linked site-wide so none depends on a few contextual links (SEO audit T17, 2026-12-09).
+  ['/services/furniture-lowering/', 'تنزيل العفش من الأدوار العليا'],
+  ['/services/kitchen-dismantling-installation/', 'فك وتركيب المطابخ'],
+  ['/services/apartment-moving/', 'نقل الشقق'],
+  ['/services/villa-moving/', 'نقل الفلل'],
+  ['/services/office-moving/', 'نقل المكاتب'],
+  ['/services/heavy-furniture-moving/', 'نقل الأثاث الثقيل'],
+  ['/services/dyna-moving/', 'دينا ودباب نقل عفش'],
 ];
 
 function footer() {
-  const col = (title, items) => `<div><h2 class="mb-4 text-base font-extrabold text-white">${title}</h2><ul class="space-y-2.5">${items
+  const col = (title, items, wrap = '', list = 'space-y-2.5') => `<div class="${wrap}"><h2 class="mb-4 text-base font-extrabold text-white">${title}</h2><ul class="${list}">${items
     .map(([h, t]) => `<li><a class="text-brand-200 transition-colors hover:text-accent-300" href="${h}">${t}</a></li>`).join('')}</ul></div>`;
   const cr = isReal(B.commercialRegistration) ? `<p>السجل التجاري: ${esc(B.commercialRegistration)}</p>` : '';
   const hours = isReal(B.hours) ? `<li class="flex items-center gap-2.5">${icon('clock', 'h-5 w-5 text-accent-400')}<span>${esc(B.hours)}</span></li>` : '';
   return `<footer class="border-t border-white/10 bg-brand-950 pb-24 pt-16 text-sm text-brand-200 lg:pb-12">
-  <div class="container grid gap-10 md:grid-cols-2 lg:grid-cols-4">
+  <div class="container grid gap-10 md:grid-cols-2 lg:grid-cols-5">
     <div>
       <div class="mb-4 flex items-center gap-3">
         <img src="/assets/images/logo/logo.svg" alt="" width="44" height="44" class="h-11 w-11 rounded-xl ring-1 ring-accent-400/30">
@@ -126,8 +134,8 @@ function footer() {
         ${hours}
       </ul>
     </div>
-    ${col('خدماتنا', [...FOOTER_SERVICES, ['/services/', 'جميع الخدمات']])}
-    ${col('مناطق الخدمة', [['/areas/', 'أحياء الرياض'], ['/cities/', 'نقل العفش خارج الرياض'], ['/cities/riyadh-to-jeddah/', 'من الرياض إلى جدة'], ['/cities/riyadh-to-dammam/', 'من الرياض إلى الدمام']])}
+    ${col('خدماتنا', [...FOOTER_SERVICES, ['/services/', 'جميع الخدمات']], 'lg:col-span-2', 'grid grid-cols-2 gap-x-6 gap-y-2.5')}
+    ${col('مناطق الخدمة', [['/areas/', 'أحياء الرياض'], ['/areas/north-riyadh/', 'شمال الرياض'], ['/areas/east-riyadh/', 'شرق الرياض'], ['/areas/south-riyadh/', 'جنوب الرياض'], ['/areas/west-riyadh/', 'غرب الرياض'], ['/cities/', 'نقل العفش خارج الرياض'], ['/cities/riyadh-to-jeddah/', 'من الرياض إلى جدة'], ['/cities/riyadh-to-dammam/', 'من الرياض إلى الدمام']])}
     ${col('الشركة', [['/about/', 'من نحن'], ['/blog/', 'المدونة'], ['/faq/', 'الأسئلة الشائعة'], ['/contact/', 'تواصل معنا'], ['/privacy-policy/', 'سياسة الخصوصية'], ['/terms-and-conditions/', 'الشروط والأحكام']])}
   </div>
   <div class="container mt-12 border-t border-white/10 pt-6 text-center text-xs leading-6 text-brand-300">

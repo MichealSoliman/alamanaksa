@@ -111,8 +111,8 @@ module.exports = {
     h1: 'من نحن: شركة الأمانة لنقل العفش بالرياض',
     lead: 'نعمل في نقل الأثاث داخل الرياض ومنها إلى مدن المملكة. واخترنا اسم «الأمانة» لأن من يسلّمك أثاث بيته يسلّمك شيئًا من حياته.',
     sections: [
-      { h2: 'من نحن', html: `<!-- TODO (owner): add verified facts only — founding year, CR number, team size, fleet — if you want them shown. Do not add unverifiable claims. -->
-<p>${B.name} شركة متخصصة في نقل العفش والأثاث. نتعامل مع البيوت والشقق والفلل والمكاتب، ونتولى العمل من التغليف إلى التركيب، أو جزءًا منه حسب حاجتك.</p>` },
+      // Owner: add verified facts only (founding year, CR number, team size, fleet) — see docs/missing-business-info.md.
+      { h2: 'من نحن', html: `<p>${B.name} شركة متخصصة في نقل العفش والأثاث. نتعامل مع البيوت والشقق والفلل والمكاتب، ونتولى العمل من التغليف إلى التركيب، أو جزءًا منه حسب حاجتك.</p>` },
       { h2: 'ماذا نقدم؟', html: `<ul><li><a href="/services/furniture-moving/">نقل العفش بين أحياء الرياض</a>، ونقل <a href="/services/apartment-moving/">الشقق</a> و<a href="/services/villa-moving/">الفلل</a> و<a href="/services/office-moving/">المكاتب</a>.</li>
 <li><a href="/services/furniture-packing/">تغليف الأثاث</a> و<a href="/services/furniture-storage/">تجهيزه للتخزين</a>.</li>
 <li><a href="/services/furniture-dismantling/">فك الأثاث</a> و<a href="/services/furniture-installation/">تركيبه</a>، و<a href="/services/kitchen-dismantling-installation/">فك وتركيب المطابخ</a>.</li>

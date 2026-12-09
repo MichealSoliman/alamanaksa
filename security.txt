@@ -1,4 +1,4 @@
-Contact: mailto:TODO_EMAIL
+Contact: https://alamanaksa.com/contact/
 Expires: 2027-12-08T00:00:00Z
 Preferred-Languages: ar, en
 Canonical: https://alamanaksa.com/.well-known/security.txt
