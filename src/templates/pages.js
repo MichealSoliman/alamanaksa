@@ -179,7 +179,7 @@ ${C.relatedBlock([
 ${C.ctaBlock(undefined, undefined, `السلام عليكم، أرغب في تسعيرة لخدمة ${s.name}.`)}`;
   return {
     path, title: s.title, description: s.description, body, crumbs,
-    schema: [C.serviceNode(path, s.name, s.description, s.keyword), C.faqNode(path, s.faqs)],
+    schema: [{ ...C.serviceNode(path, s.name, s.description, s.keyword), ...(s.photo ? { image: abs(s.photo.src) } : {}) }, C.faqNode(path, s.faqs)],
   };
 }
 
@@ -343,7 +343,7 @@ ${C.ctaBlock()}`;
   const schema = [{
     '@type': 'Article', '@id': `${abs(path)}#article`, headline: p.h1, description: p.description,
     datePublished: published, dateModified: updated, inLanguage: 'ar-SA', articleSection: CATEGORIES[p.category],
-    mainEntityOfPage: { '@id': `${abs(path)}#webpage` }, image: `${SITE}/assets/images/general/og-default.png`,
+    mainEntityOfPage: { '@id': `${abs(path)}#webpage` }, image: p.photo ? [abs(p.photo.src), `${SITE}/assets/images/general/og-default.png`] : `${SITE}/assets/images/general/og-default.png`,
     author: { '@id': `${SITE}/#business` }, publisher: { '@id': `${SITE}/#business` },
   }];
   if (p.faqs && p.faqs.length) schema.push(C.faqNode(path, p.faqs));

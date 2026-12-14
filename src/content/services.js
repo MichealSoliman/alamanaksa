@@ -500,3 +500,7 @@ module.exports = [
     },
   },
 ];
+
+require('./expansions/merge')(module.exports, require('./expansions/services'));
+
+require('./photos').apply(module.exports, 'services');

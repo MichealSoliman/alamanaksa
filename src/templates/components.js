@@ -226,15 +226,19 @@ function contentBody(sections, { toc = false } = {}) {
   const tocCols = sections.length >= 4 ? 'sm:grid-cols-2' : '';
   const tocHtml = toc ? `<nav aria-label="محتويات الصفحة" class="mb-10 rounded-2xl border border-brand-200/70 bg-gradient-to-bl from-brand-50/60 to-white p-6 shadow-sm"><p class="mb-4 flex items-center gap-2 text-base font-extrabold text-brand-900">${icon('list', 'h-5 w-5 text-accent-600')}محتويات الصفحة</p><ol class="grid gap-x-6 gap-y-2 ${tocCols} list-decimal ps-6 text-sm font-bold text-brand-700 sm:text-base">${sections
     .map((s, i) => `<li><a class="inline-block py-0.5 transition-colors hover:text-brand-900 hover:underline" href="#${ids[i]}">${esc(s.h2)}</a></li>`).join('')}</ol></nav>` : '';
-  return `${tocHtml}<div class="prose-ar">${sections.map((s, i) => `<h2 id="${ids[i]}">${esc(s.h2)}</h2>\n${s.html.replace(/<table>/g, '<div class="table-wrap"><table>').replace(/<\/table>/g, '</table></div>')}`).join('\n')}</div>`;
+  return `${tocHtml}<div class="prose-ar">${sections.map((s, i) => `<h2 id="${ids[i]}">${esc(s.h2)}</h2>\n${s.html.replace(/<table>/g, '<div class="table-wrap"><table>').replace(/<\/table>/g, '</table></div>')}${s.figure ? figure(s.figure) : ''}`).join('\n')}</div>`;
 }
 
-/** Image placeholder figure — used until real company photos are supplied (see docs/image-plan.md). */
+/**
+ * Real company photo (see src/content/photos.js and docs/image-plan.md).
+ * img: { src (900w .webp), src600?, alt, caption?, w, h } — portrait photos are capped in width.
+ */
 function figure(img) {
   if (!img) return '';
-  return `<figure class="my-8 overflow-hidden rounded-2xl border border-slate-200 bg-slate-50">
-  <img src="${img.src}" alt="${esc(img.alt)}" width="${img.w || 800}" height="${img.h || 450}" loading="lazy" decoding="async" class="h-auto w-full">
-  ${img.caption ? `<figcaption class="p-3 text-center text-sm text-slate-500">${esc(img.caption)}</figcaption>` : ''}
+  const srcset = img.src600 ? ` srcset="${img.src600} 600w, ${img.src} 900w" sizes="(min-width: 640px) 26rem, 100vw"` : '';
+  return `<figure class="not-prose mx-auto my-8 max-w-[26rem] overflow-hidden rounded-2xl border border-slate-200 bg-slate-50 shadow-sm">
+  <img src="${img.src}"${srcset} alt="${esc(img.alt)}" width="${img.w || 900}" height="${img.h || 600}" loading="lazy" decoding="async" class="block h-auto w-full">
+  ${img.caption ? `<figcaption class="px-4 py-3 text-center text-sm leading-6 text-slate-600">${esc(img.caption)}</figcaption>` : ''}
 </figure>`;
 }
 

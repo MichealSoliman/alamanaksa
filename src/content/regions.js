@@ -114,3 +114,5 @@ module.exports = [
     posts: ['apartment-to-apartment-moving', 'how-to-pack-furniture'],
   },
 ];
+
+require('./expansions/merge')(module.exports, require('./expansions/areas').regions);

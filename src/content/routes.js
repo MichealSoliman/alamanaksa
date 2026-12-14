@@ -224,3 +224,5 @@ module.exports = [
     ],
   },
 ];
+
+require('./expansions/merge')(module.exports, require('./expansions/routes'));

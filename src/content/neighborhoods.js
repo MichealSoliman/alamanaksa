@@ -341,3 +341,5 @@ module.exports.SECTORS = {
   east: 'شرق الرياض',
   south: 'جنوب الرياض',
 };
+
+require('./expansions/merge')(module.exports, require('./expansions/areas').neighborhoods);

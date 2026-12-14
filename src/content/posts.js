@@ -445,3 +445,6 @@ const posts = [
 
 module.exports = posts;
 module.exports.CATEGORIES = CATEGORIES;
+
+require('./expansions/merge')(module.exports, require('./expansions/posts'));
+require('./photos').apply(module.exports, 'posts');

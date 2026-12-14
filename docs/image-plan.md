@@ -2,7 +2,7 @@
 
 ## Current state (honest)
 
-* No photographs are used. The site ships only original vector graphics:
+* (2026-12-14) 7 real company photos are now used — see `src/content/photos.js`. Before that, no photographs were used. The site ships only original vector graphics:
   `src/assets/images/hero/moving-truck-illustration.svg` (homepage hero, illustration — not presented as a photo),
   `src/assets/images/general/pattern-boxes.svg` (decorative), `src/assets/favicon.svg` (logo mark).
 * Generated rasters: app icons (`assets/images/logo/*.png`), `favicon.ico`, and a simple branded
