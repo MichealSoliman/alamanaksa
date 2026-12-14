@@ -74,26 +74,26 @@ function isActive(href, path) {
 function header(path) {
   const links = NAV.map((n) => {
     const cur = isActive(n.href, path);
-    return `<li><a href="${n.href}" class="block rounded-lg px-3.5 py-2 text-sm font-bold transition-colors ${cur ? 'bg-brand-50 text-brand-700 lg:bg-white/10 lg:text-accent-300' : 'text-brand-900 hover:bg-slate-100 hover:text-brand-700 lg:text-brand-100 lg:hover:bg-white/10 lg:hover:text-white'}"${cur ? ' aria-current="page"' : ''}>${n.label}</a></li>`;
+    return `<li><a href="${n.href}" class="block rounded-xl px-3.5 py-2 text-sm font-bold transition-all duration-150 ${cur ? 'bg-brand-50 text-brand-700 ring-1 ring-brand-200/70 lg:bg-white/15 lg:text-accent-300 lg:ring-white/15' : 'text-brand-900 hover:bg-slate-100 hover:text-brand-700 lg:text-brand-100 lg:hover:bg-white/10 lg:hover:text-white'}"${cur ? ' aria-current="page"' : ''}>${n.label}</a></li>`;
   }).join('');
   return `<a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:start-3 focus:top-3 focus:z-[60] focus:rounded-lg focus:bg-white focus:px-4 focus:py-2 focus:font-bold focus:text-brand-900">تخطَّ إلى المحتوى</a>
-<header class="sticky top-0 z-50 border-b border-white/10 bg-brand-950/95 text-white shadow-lg backdrop-blur-md" data-header>
-  <div class="container flex h-16 items-center justify-between gap-4 lg:h-20">
+<header class="sticky top-0 z-50 border-b border-accent-400/15 bg-brand-950/95 text-white shadow-lg shadow-brand-950/20 backdrop-blur-md" data-header>
+  <div class="container flex h-16 items-center justify-between gap-3 lg:h-20 lg:gap-4">
     <a href="/" class="group flex items-center gap-3" aria-label="${esc(B.name)} — الصفحة الرئيسية">
-      <img src="/assets/images/logo/logo.svg" alt="" width="44" height="44" class="h-11 w-11 rounded-xl shadow-md ring-1 ring-accent-400/30 transition-transform duration-200 group-hover:scale-105">
+      <img src="/assets/images/logo/logo.svg" alt="" width="44" height="44" class="h-10 w-10 rounded-xl shadow-md ring-1 ring-accent-400/35 transition-transform duration-200 group-hover:scale-105 lg:h-11 lg:w-11">
       <span class="leading-tight">
         <span class="block text-base font-extrabold tracking-tight text-white sm:text-lg">${esc(B.shortName)}</span>
-        <span class="block text-xs font-medium text-accent-300">نقل عفش بالرياض</span>
+        <span class="block text-[11px] font-semibold text-accent-300 sm:text-xs">نقل عفش بالرياض</span>
       </span>
     </a>
-    <nav aria-label="القائمة الرئيسية" class="lg:flex-1">
-      <button type="button" class="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-white/15 bg-white/5 text-white transition-colors hover:bg-white/15 lg:hidden" aria-expanded="false" aria-controls="main-menu" data-menu-toggle>
+    <nav aria-label="القائمة الرئيسية" class="order-3 lg:order-2 lg:flex-1">
+      <button type="button" class="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-white/15 bg-white/10 text-white transition-colors hover:bg-white/20 lg:hidden" aria-expanded="false" aria-controls="main-menu" data-menu-toggle>
         <span class="sr-only" data-menu-label>فتح القائمة</span>
         <span data-icon-open>${icon('menu')}</span><span data-icon-close hidden>${icon('close')}</span>
       </button>
-      <ul id="main-menu" class="absolute inset-x-0 top-16 hidden flex-col gap-1 border-t border-slate-200 bg-white p-4 shadow-2xl lg:static lg:flex lg:flex-row lg:justify-center lg:gap-1 lg:border-0 lg:bg-transparent lg:p-0 lg:shadow-none xl:gap-1.5" data-menu>${links}</ul>
+      <ul id="main-menu" class="absolute inset-x-0 top-16 hidden flex-col gap-1.5 rounded-b-2xl border-t border-slate-200 bg-white/95 p-4 shadow-2xl backdrop-blur-md lg:static lg:flex lg:flex-row lg:justify-center lg:gap-1 lg:rounded-none lg:border-0 lg:bg-transparent lg:p-0 lg:shadow-none lg:backdrop-blur-none xl:gap-1.5" data-menu>${links}</ul>
     </nav>
-    <a href="${phoneHref}" class="btn-primary hidden !min-h-[42px] !px-4 !py-2 !text-sm sm:inline-flex" data-track="phone">${icon('phone', 'h-4 w-4')}<span dir="ltr">${esc(phoneLabel)}</span></a>
+    <a href="${phoneHref}" class="btn-primary order-2 ms-auto hidden !min-h-[42px] !px-4 !py-2 !text-sm sm:inline-flex lg:order-3 lg:ms-0" data-track="phone">${icon('phone', 'h-4 w-4')}<span dir="ltr">${esc(phoneLabel)}</span></a>
   </div>
 </header>`;
 }
@@ -120,17 +120,17 @@ function footer() {
     .map(([h, t]) => `<li><a class="text-brand-200 transition-colors hover:text-accent-300" href="${h}">${t}</a></li>`).join('')}</ul></div>`;
   const cr = isReal(B.commercialRegistration) ? `<p>السجل التجاري: ${esc(B.commercialRegistration)}</p>` : '';
   const hours = isReal(B.hours) ? `<li class="flex items-center gap-2.5">${icon('clock', 'h-5 w-5 text-accent-400')}<span>${esc(B.hours)}</span></li>` : '';
-  return `<footer class="border-t border-white/10 bg-brand-950 pb-24 pt-16 text-sm text-brand-200 lg:pb-12">
+  return `<footer class="border-t-2 border-accent-500/40 bg-gradient-to-b from-brand-950 to-[#24060e] pb-24 pt-16 text-sm text-brand-200 lg:pb-12">
   <div class="container grid gap-10 md:grid-cols-2 lg:grid-cols-5">
     <div>
       <div class="mb-4 flex items-center gap-3">
-        <img src="/assets/images/logo/logo.svg" alt="" width="44" height="44" class="h-11 w-11 rounded-xl ring-1 ring-accent-400/30">
+        <img src="/assets/images/logo/logo.svg" alt="" width="44" height="44" class="h-11 w-11 rounded-xl shadow-md ring-1 ring-accent-400/35">
         <p class="text-base font-extrabold leading-snug text-white">${esc(B.name)}</p>
       </div>
       <p class="leading-7 text-brand-200/90">خدمات نقل وتغليف وفك وتركيب الأثاث داخل الرياض ومنها إلى مدن المملكة، مع تنسيق واضح لكل خطوة قبل يوم النقل.</p>
       <ul class="mt-5 space-y-2.5">
-        <li><a class="flex items-center gap-2.5 font-bold text-white transition-colors hover:text-accent-300" href="${phoneHref}" data-track="phone">${icon('phone', 'h-5 w-5 text-accent-400')}<span dir="ltr">${esc(phoneLabel)}</span></a></li>
-        <li><a class="flex items-center gap-2.5 font-bold text-white transition-colors hover:text-accent-300" href="${waHref()}" rel="noopener" data-track="whatsapp">${icon('whatsapp', 'h-5 w-5 text-accent-400')}<span>واتساب</span></a></li>
+        <li><a class="inline-flex items-center gap-2.5 rounded-lg py-0.5 font-bold text-white transition-colors hover:text-accent-300" href="${phoneHref}" data-track="phone">${icon('phone', 'h-5 w-5 text-accent-400')}<span dir="ltr">${esc(phoneLabel)}</span></a></li>
+        <li><a class="inline-flex items-center gap-2.5 rounded-lg py-0.5 font-bold text-white transition-colors hover:text-accent-300" href="${waHref()}" rel="noopener" data-track="whatsapp">${icon('whatsapp', 'h-5 w-5 text-accent-400')}<span>واتساب</span></a></li>
         ${hours}
       </ul>
     </div>
@@ -143,11 +143,11 @@ function footer() {
     <p>© <span data-year>${new Date(config.contentDate).getFullYear()}</span> ${esc(B.name)}. جميع الحقوق محفوظة.</p>
   </div>
 </footer>
-<div class="fixed inset-x-0 bottom-0 z-40 grid grid-cols-2 gap-2.5 border-t border-slate-200/90 bg-white/95 p-2.5 shadow-[0_-6px_20px_rgba(0,0,0,.08)] backdrop-blur-md lg:hidden">
+<div class="fixed inset-x-0 bottom-0 z-40 grid grid-cols-2 gap-2.5 border-t border-slate-200/90 bg-white/95 p-2.5 shadow-[0_-8px_24px_rgba(15,23,42,0.1)] backdrop-blur-md lg:hidden">
   <a href="${phoneHref}" class="btn-primary !min-h-[44px]" data-track="phone">${icon('phone', 'h-5 w-5')}اتصال</a>
   <a href="${waHref()}" class="btn-whatsapp !min-h-[44px]" rel="noopener" data-track="whatsapp">${icon('whatsapp', 'h-5 w-5')}واتساب</a>
 </div>
-<a href="${waHref()}" class="fixed bottom-6 left-6 z-40 hidden h-14 w-14 items-center justify-center rounded-full bg-whats-600 text-white shadow-xl shadow-whats-700/30 ring-2 ring-white/20 transition-all duration-200 hover:scale-105 hover:bg-whats-700 lg:flex" rel="noopener" aria-label="تواصل معنا عبر واتساب" data-track="whatsapp">${icon('whatsapp', 'h-7 w-7')}</a>`;
+<a href="${waHref()}" class="fixed bottom-6 left-6 z-40 hidden h-14 w-14 items-center justify-center rounded-full bg-whats-600 text-white shadow-xl shadow-whats-700/35 ring-4 ring-whats-600/20 transition-all duration-200 hover:scale-105 hover:bg-whats-700 hover:ring-whats-600/35 lg:flex" rel="noopener" aria-label="تواصل معنا عبر واتساب" data-track="whatsapp">${icon('whatsapp', 'h-7 w-7')}</a>`;
 }
 
 /* ---------------------------------------------------------------- page pieces */
@@ -155,22 +155,23 @@ function breadcrumbs(items) {
   if (!items || items.length < 2) return '';
   const li = items.map((it, i) => {
     const last = i === items.length - 1;
-    return `<li class="flex items-center gap-2">${i ? '<span aria-hidden="true" class="text-brand-300">‹</span>' : ''}${last
-      ? `<span aria-current="page" class="text-white">${esc(it.name)}</span>`
-      : `<a href="${it.path}" class="hover:text-accent-300">${esc(it.name)}</a>`}</li>`;
+    return `<li class="flex items-center gap-2">${i ? '<span aria-hidden="true" class="text-brand-300/80">‹</span>' : ''}${last
+      ? `<span aria-current="page" class="font-bold text-white">${esc(it.name)}</span>`
+      : `<a href="${it.path}" class="transition-colors hover:text-accent-300">${esc(it.name)}</a>`}</li>`;
   }).join('');
-  return `<nav aria-label="مسار التنقل" class="mb-5 text-sm text-brand-200"><ol class="flex flex-wrap items-center gap-2">${li}</ol></nav>`;
+  return `<nav aria-label="مسار التنقل" class="mb-5"><ol class="inline-flex flex-wrap items-center gap-2 rounded-full bg-white/10 px-4 py-1.5 text-xs text-brand-100 ring-1 ring-white/10 backdrop-blur-sm sm:text-sm">${li}</ol></nav>`;
 }
 
 /** Page hero with the single H1 of the page. */
 function hero({ h1, lead, crumbs, eyebrow, ctaText = 'اطلب تسعيرة مجانية', waText }) {
-  return `<section class="relative overflow-hidden bg-gradient-to-bl from-brand-950 via-brand-900 to-brand-800 text-white">
+  return `<section class="relative overflow-hidden border-b border-accent-400/20 bg-gradient-to-bl from-brand-950 via-brand-900 to-brand-800 text-white">
   <div class="bg-pattern pointer-events-none absolute inset-0 opacity-[.06]" aria-hidden="true"></div>
-  <div class="pointer-events-none absolute -top-24 start-1/3 h-72 w-72 rounded-full bg-accent-400/10 blur-3xl" aria-hidden="true"></div>
+  <div class="pointer-events-none absolute -top-24 start-1/3 h-72 w-72 rounded-full bg-accent-400/15 blur-3xl" aria-hidden="true"></div>
+  <div class="pointer-events-none absolute -bottom-24 end-1/4 h-64 w-64 rounded-full bg-brand-600/25 blur-3xl" aria-hidden="true"></div>
   <div class="container relative py-14 md:py-20">
     ${breadcrumbs(crumbs)}
     ${eyebrow ? `<p class="eyebrow-dark mb-3">${esc(eyebrow)}</p>` : ''}
-    <h1 class="mt-1 max-w-3xl text-3xl !text-white md:text-[2.6rem] md:leading-tight">${esc(h1)}</h1>
+    <h1 class="mt-1 max-w-3xl text-3xl !text-white md:text-[2.65rem] md:leading-tight">${esc(h1)}</h1>
     ${lead ? `<p class="mt-5 max-w-2xl text-lg leading-8 text-brand-100/95">${lead}</p>` : ''}
     <div class="mt-8 flex flex-wrap gap-3.5">
       <a href="${waHref(waText)}" class="btn-primary" rel="noopener" data-track="cta">${icon('whatsapp', 'h-5 w-5')}${ctaText}</a>
@@ -182,14 +183,14 @@ function hero({ h1, lead, crumbs, eyebrow, ctaText = 'اطلب تسعيرة مج
 
 function faqBlock(faqs, heading = 'أسئلة شائعة') {
   if (!faqs || !faqs.length) return '';
-  return `<section class="section bg-slate-50" aria-labelledby="faq-title"><div class="container max-w-4xl">
+  return `<section class="section bg-section-warm border-t border-slate-200/70" aria-labelledby="faq-title"><div class="container max-w-4xl">
   <h2 id="faq-title" class="mb-8 text-2xl md:text-3xl">${heading}</h2>
-  <div class="space-y-3" data-faq>${faqs.map((f) => `<details class="faq-item"><summary>${esc(f.q)}</summary><div class="faq-answer"><p>${f.a}</p></div></details>`).join('')}</div>
+  <div class="space-y-3.5" data-faq>${faqs.map((f) => `<details class="faq-item"><summary>${esc(f.q)}</summary><div class="faq-answer"><p>${f.a}</p></div></details>`).join('')}</div>
 </div></section>`;
 }
 
 function ctaBlock(title = 'جاهزون لتنظيم نقل عفشك؟', text = 'أرسل لنا تفاصيل النقل: الحي أو المدينة، نوع السكن، الدور، وأبرز القطع، وسنعود إليك بتسعيرة واضحة بعد المعاينة أو الصور.', waText) {
-  return `<!--shared--><section class="relative overflow-hidden bg-gradient-to-bl from-brand-950 via-brand-900 to-brand-800 py-14 text-white md:py-20"><div class="bg-pattern pointer-events-none absolute inset-0 opacity-[.06]" aria-hidden="true"></div><div class="container relative flex flex-col items-start gap-8 md:flex-row md:items-center md:justify-between">
+  return `<!--shared--><section class="relative overflow-hidden border-t border-accent-400/20 bg-gradient-to-bl from-brand-950 via-brand-900 to-brand-800 py-14 text-white md:py-20"><div class="bg-pattern pointer-events-none absolute inset-0 opacity-[.06]" aria-hidden="true"></div><div class="pointer-events-none absolute -top-20 end-1/4 h-64 w-64 rounded-full bg-accent-400/10 blur-3xl" aria-hidden="true"></div><div class="container relative flex flex-col items-start gap-8 md:flex-row md:items-center md:justify-between">
   <div class="max-w-2xl"><h2 class="text-2xl !text-white md:text-3xl">${esc(title)}</h2><p class="mt-3 text-lg leading-8 text-brand-100/95">${text}</p></div>
   <div class="flex flex-wrap gap-3.5">
     <a href="${waHref(waText)}" class="btn-primary" rel="noopener" data-track="cta">${icon('whatsapp', 'h-5 w-5')}احجز عبر واتساب</a>
@@ -201,7 +202,7 @@ function ctaBlock(title = 'جاهزون لتنظيم نقل عفشك؟', text = 
 /** Grid of link cards. items: {href, title, text, icon} */
 function cardGrid(items, cols = 'md:grid-cols-2 lg:grid-cols-3') {
   return `<!--shared--><ul class="grid gap-6 ${cols}">${items.map((c) => `<li><a href="${c.href}" class="card group flex h-full flex-col">
-    ${c.icon ? `<span class="mb-4 inline-flex h-12 w-12 items-center justify-center rounded-xl bg-brand-50 text-brand-700 ring-1 ring-brand-100 transition-colors duration-200 group-hover:bg-accent-400 group-hover:text-brand-950 group-hover:ring-accent-400">${icon(c.icon)}</span>` : ''}
+    ${c.icon ? `<span class="mb-4 inline-flex h-12 w-12 items-center justify-center rounded-xl bg-gradient-to-br from-brand-50 to-brand-100/70 text-brand-700 ring-1 ring-brand-200/70 transition-all duration-200 group-hover:scale-105 group-hover:bg-gradient-to-br group-hover:from-accent-300 group-hover:to-accent-400 group-hover:text-brand-950 group-hover:ring-accent-400">${icon(c.icon)}</span>` : ''}
     <span class="text-lg font-extrabold text-brand-900 transition-colors group-hover:text-brand-700">${esc(c.title)}</span>
     ${c.text ? `<span class="mt-2 flex-1 leading-7 text-slate-600">${c.text}</span>` : ''}
     <span class="mt-5 inline-flex items-center gap-1.5 text-sm font-bold text-brand-600 transition-colors group-hover:text-accent-600">${esc(c.more || 'التفاصيل')} <span class="transition-transform duration-200 group-hover:-translate-x-1">${icon('arrow', 'h-4 w-4')}</span></span>
@@ -209,21 +210,22 @@ function cardGrid(items, cols = 'md:grid-cols-2 lg:grid-cols-3') {
 }
 
 /** Related-links block used at the bottom of leaf pages. groups: [{title, links:[{href,text}]}] */
-function relatedBlock(groups) {
+function relatedBlock(groups, heading = 'روابط قد تهمك') {
   const g = groups.filter((x) => x.links && x.links.length);
   if (!g.length) return '';
-  return `<section class="section border-t border-slate-100" aria-labelledby="related-title"><div class="container">
-  <h2 id="related-title" class="mb-8 text-2xl md:text-3xl">روابط قد تهمك</h2>
-  <div class="grid gap-6 md:grid-cols-${Math.min(g.length, 3)}">${g.map((x) => `<div class="rounded-2xl border border-slate-200/90 bg-slate-50/70 p-6"><h3 class="mb-4 text-lg font-extrabold text-brand-900">${esc(x.title)}</h3><ul class="space-y-2.5">${x.links
-    .map((l) => `<li><a href="${l.href}" class="inline-flex items-center gap-2 font-bold text-brand-700 transition-colors hover:text-brand-900">${icon('arrow', 'h-4 w-4 shrink-0 text-accent-600')}${esc(l.text)}</a></li>`).join('')}</ul></div>`).join('')}</div>
+  return `<section class="section border-t border-slate-200/70 bg-white" aria-labelledby="related-title"><div class="container">
+  <h2 id="related-title" class="mb-8 text-2xl md:text-3xl">${esc(heading)}</h2>
+  <div class="grid gap-6 md:grid-cols-${Math.min(g.length, 3)}">${g.map((x) => `<div class="rounded-2xl border border-slate-200/90 bg-slate-50/60 p-6 shadow-sm"><h3 class="mb-4 text-lg font-extrabold text-brand-900">${esc(x.title)}</h3><ul class="space-y-2.5">${x.links
+    .map((l) => `<li><a href="${l.href}" class="inline-flex items-center gap-2 rounded-lg py-0.5 font-bold text-brand-700 transition-colors hover:text-brand-900">${icon('arrow', 'h-4 w-4 shrink-0 text-accent-600')}${esc(l.text)}</a></li>`).join('')}</ul></div>`).join('')}</div>
 </div></section>`;
 }
 
 /** Long-form article body: sections [{h2, html}] with optional table of contents. */
 function contentBody(sections, { toc = false } = {}) {
   const ids = sections.map((s, i) => s.id || `s${i + 1}`);
-  const tocHtml = toc ? `<nav aria-label="محتويات الصفحة" class="mb-10 rounded-2xl border border-slate-200 bg-slate-50/80 p-6 shadow-sm"><p class="mb-3 text-base font-extrabold text-brand-900">محتويات الصفحة</p><ol class="list-decimal space-y-1.5 ps-6 text-brand-700">${sections
-    .map((s, i) => `<li><a class="font-bold hover:text-brand-900 hover:underline" href="#${ids[i]}">${esc(s.h2)}</a></li>`).join('')}</ol></nav>` : '';
+  const tocCols = sections.length >= 4 ? 'sm:grid-cols-2' : '';
+  const tocHtml = toc ? `<nav aria-label="محتويات الصفحة" class="mb-10 rounded-2xl border border-brand-200/70 bg-gradient-to-bl from-brand-50/60 to-white p-6 shadow-sm"><p class="mb-4 flex items-center gap-2 text-base font-extrabold text-brand-900">${icon('list', 'h-5 w-5 text-accent-600')}محتويات الصفحة</p><ol class="grid gap-x-6 gap-y-2 ${tocCols} list-decimal ps-6 text-sm font-bold text-brand-700 sm:text-base">${sections
+    .map((s, i) => `<li><a class="inline-block py-0.5 transition-colors hover:text-brand-900 hover:underline" href="#${ids[i]}">${esc(s.h2)}</a></li>`).join('')}</ol></nav>` : '';
   return `${tocHtml}<div class="prose-ar">${sections.map((s, i) => `<h2 id="${ids[i]}">${esc(s.h2)}</h2>\n${s.html.replace(/<table>/g, '<div class="table-wrap"><table>').replace(/<\/table>/g, '</table></div>')}`).join('\n')}</div>`;
 }
 
@@ -253,6 +255,13 @@ function businessNode() {
   if (B.address && isReal(B.address.street)) {
     node.address = { '@type': 'PostalAddress', streetAddress: B.address.street, addressLocality: B.address.city, postalCode: B.address.postalCode, addressCountry: B.address.country };
   }
+  node.hasOfferCatalog = {
+    '@type': 'OfferCatalog', name: 'خدمات نقل العفش',
+    itemListElement: [
+      ...require('../content/services').map((s) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: s.name, url: abs(`/services/${s.slug}/`) } })),
+      { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'نقل العفش خارج الرياض', url: abs('/cities/') } },
+    ],
+  };
   if (B.sameAs && B.sameAs.length) node.sameAs = B.sameAs;
   if (isReal(B.phone)) node.contactPoint = { '@type': 'ContactPoint', telephone: B.phone, contactType: 'customer service', areaServed: 'SA', availableLanguage: ['ar'] };
   return node;

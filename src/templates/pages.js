@@ -31,14 +31,15 @@ const fmtDate = (iso) => new Intl.DateTimeFormat('ar-SA-u-ca-gregory-nu-latn', {
 /** Sidebar used by service / neighborhood / route pages. */
 function sidebar(title, links) {
   return `<!--shared--><aside class="space-y-6 lg:sticky lg:top-28 lg:self-start">
-  <div class="rounded-2xl bg-gradient-to-br from-brand-900 to-brand-950 p-6 text-white shadow-lg ring-1 ring-white/10">
-    <p class="text-lg font-extrabold text-white">اطلب تسعيرة لنقلك</p>
-    <p class="mt-2 leading-7 text-brand-100/95">أرسل صور القطع وتفاصيل الموقعين عبر واتساب، وسنرد عليك بتسعيرة واضحة.</p>
-    <a href="${C.waHref()}" class="btn-primary mt-5 w-full" rel="noopener" data-track="cta">${icon('whatsapp', 'h-5 w-5')}واتساب</a>
-    <a href="${C.phoneHref}" class="btn-outline mt-3 w-full" data-track="phone">${icon('phone', 'h-5 w-5')}اتصل الآن</a>
+  <div class="relative overflow-hidden rounded-2xl bg-gradient-to-br from-brand-900 to-brand-950 p-6 text-white shadow-xl shadow-brand-950/15 ring-1 ring-white/15">
+    <div class="pointer-events-none absolute -top-12 end-0 h-32 w-32 rounded-full bg-accent-400/15 blur-2xl" aria-hidden="true"></div>
+    <p class="relative text-lg font-extrabold text-white">اطلب تسعيرة لنقلك</p>
+    <p class="relative mt-2 leading-7 text-brand-100/95">أرسل صور القطع وتفاصيل الموقعين عبر واتساب، وسنرد عليك بتسعيرة واضحة.</p>
+    <a href="${C.waHref()}" class="btn-primary relative mt-5 w-full" rel="noopener" data-track="cta">${icon('whatsapp', 'h-5 w-5')}واتساب</a>
+    <a href="${C.phoneHref}" class="btn-outline relative mt-3 w-full" data-track="phone">${icon('phone', 'h-5 w-5')}اتصل الآن</a>
   </div>
-  ${links && links.length ? `<nav aria-label="${esc(title)}" class="rounded-2xl border border-slate-200/90 bg-white p-6 shadow-sm"><p class="mb-4 text-base font-extrabold text-brand-900">${esc(title)}</p><ul class="space-y-2.5">${links
-    .map((l) => `<li><a class="flex items-center gap-2 rounded-lg px-2 py-1 text-brand-700 transition-colors hover:bg-brand-50 hover:text-brand-900" href="${l.href}">${icon('arrow', 'h-4 w-4 shrink-0 text-accent-600')}${esc(l.text)}</a></li>`).join('')}</ul></nav>` : ''}
+  ${links && links.length ? `<nav aria-label="${esc(title)}" class="rounded-2xl border border-slate-200/90 bg-white p-6 shadow-sm"><p class="mb-4 border-b border-slate-100 pb-3 text-base font-extrabold text-brand-900">${esc(title)}</p><ul class="space-y-1.5">${links
+    .map((l) => `<li><a class="group flex items-center gap-2 rounded-xl px-2.5 py-2 text-sm font-bold text-brand-700 transition-all hover:bg-brand-50 hover:text-brand-900" href="${l.href}">${icon('arrow', 'h-4 w-4 shrink-0 text-accent-600 transition-transform group-hover:-translate-x-0.5')}${esc(l.text)}</a></li>`).join('')}</ul></nav>` : ''}
 </aside><!--/shared-->`;
 }
 
@@ -52,37 +53,40 @@ function home() {
   const sectorBlocks = Object.entries(SECTORS).map(([key, label]) => {
     const list = neighborhoods.filter((n) => n.sector === key);
     const r = regionOf(key);
-    const heading = r ? `<a href="/areas/${r.slug}/" class="hover:text-accent-600">نقل عفش ${label}</a>` : label;
-    return `<div class="rounded-2xl border border-slate-200/90 bg-white p-6 shadow-sm"><h3 class="mb-4 text-lg font-extrabold text-brand-900">${heading}</h3><ul class="flex flex-wrap gap-2.5">${list
-      .map((n) => `<li><a href="/areas/${n.slug}/" class="inline-block rounded-full border border-slate-200 bg-slate-50/70 px-4 py-1.5 text-sm font-bold text-brand-700 transition-all duration-150 hover:-translate-y-0.5 hover:border-accent-400 hover:bg-amber-50 hover:text-brand-900 hover:shadow-sm">حي ${n.name}</a></li>`).join('')}</ul></div>`;
+    const heading = r ? `<a href="/areas/${r.slug}/" class="transition-colors hover:text-accent-600">نقل عفش ${label}</a>` : label;
+    return `<div class="rounded-2xl border border-slate-200/90 bg-white p-6 shadow-sm transition-shadow hover:shadow-md"><h3 class="mb-4 flex items-center gap-2.5 text-lg font-extrabold text-brand-900"><span class="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-brand-50 text-brand-700">${icon('pin', 'h-4 w-4')}</span>${heading}</h3><ul class="flex flex-wrap gap-2.5">${list
+      .map((n) => `<li><a href="/areas/${n.slug}/" class="inline-block rounded-full border border-slate-200 bg-slate-50/80 px-4 py-1.5 text-sm font-bold text-brand-700 transition-all duration-150 hover:-translate-y-0.5 hover:border-accent-400 hover:bg-amber-50 hover:text-brand-900 hover:shadow-sm">حي ${n.name}</a></li>`).join('')}</ul></div>`;
   }).join('');
 
   const body = `
-<section class="relative overflow-hidden bg-gradient-to-bl from-brand-950 via-brand-900 to-brand-800 text-white">
+<section class="relative overflow-hidden border-b border-accent-400/20 bg-gradient-to-bl from-brand-950 via-brand-900 to-brand-800 text-white">
   <div class="bg-pattern pointer-events-none absolute inset-0 opacity-[.06]" aria-hidden="true"></div>
-  <div class="pointer-events-none absolute -top-24 start-1/4 h-80 w-80 rounded-full bg-accent-400/10 blur-3xl" aria-hidden="true"></div>
-  <div class="container relative grid items-center gap-12 py-14 md:py-20 lg:grid-cols-[1.15fr_.85fr]">
+  <div class="pointer-events-none absolute -top-24 start-1/4 h-80 w-80 rounded-full bg-accent-400/15 blur-3xl" aria-hidden="true"></div>
+  <div class="pointer-events-none absolute -bottom-24 end-1/4 h-72 w-72 rounded-full bg-brand-600/25 blur-3xl" aria-hidden="true"></div>
+  <div class="container relative grid items-center gap-10 py-14 md:py-20 lg:grid-cols-[1.15fr_.85fr] lg:gap-12">
     <div>
       <p class="eyebrow-dark">${esc(B.name)}</p>
-      <h1 class="mt-4 text-3xl !text-white md:text-5xl md:leading-[1.25]">${esc(h.h1)}</h1>
+      <h1 class="mt-4 text-3xl !text-white md:text-5xl md:leading-[1.22]">${esc(h.h1)}</h1>
       <p class="mt-5 max-w-2xl text-lg leading-8 text-brand-100/95">${h.lead}</p>
       <div class="mt-8 flex flex-wrap gap-3.5">
         <a href="${C.waHref()}" class="btn-primary" rel="noopener" data-track="cta">${icon('whatsapp', 'h-5 w-5')}اطلب تسعيرة عبر واتساب</a>
         <a href="${C.phoneHref}" class="btn-outline" data-track="phone">${icon('phone', 'h-5 w-5')}اتصل بنا</a>
       </div>
-      <ul class="mt-9 grid gap-3 text-sm font-medium text-brand-100 sm:grid-cols-2">${h.heroPoints.map((p) => `<li class="flex items-center gap-2.5">${icon('check', 'h-5 w-5 shrink-0 text-accent-400')}${p}</li>`).join('')}</ul>
+      <ul class="mt-9 grid gap-3 text-sm font-semibold text-brand-50 sm:grid-cols-2">${h.heroPoints.map((p) => `<li class="flex items-center gap-2.5 rounded-xl bg-white/[0.07] px-3.5 py-2.5 ring-1 ring-white/10 backdrop-blur-sm">${icon('check', 'h-5 w-5 shrink-0 text-accent-400')}<span>${p}</span></li>`).join('')}</ul>
     </div>
-    <div class="mx-auto w-full max-w-md rounded-3xl bg-white/5 p-4 shadow-2xl ring-1 ring-white/15 backdrop-blur-sm lg:max-w-none">
+    <div class="mx-auto w-full max-w-md rounded-3xl bg-gradient-to-br from-white/10 to-white/[0.03] p-4 shadow-2xl ring-1 ring-white/20 backdrop-blur-sm lg:max-w-none">
       <img src="/assets/images/hero/moving-truck-illustration.svg" alt="رسم توضيحي لشاحنة نقل عفش محمّلة بكراتين وأثاث مغلّف" width="560" height="420" fetchpriority="high" decoding="async" class="h-auto w-full rounded-2xl">
     </div>
   </div>
 </section>
 
 <section class="section"><div class="container">
-  <div class="max-w-3xl border-s-4 border-accent-400 ps-6"><h2 class="text-2xl md:text-4xl">${esc(h.introTitle)}</h2><div class="mt-3 text-lg leading-8 text-slate-700">${h.intro}</div></div>
+  <div class="rounded-3xl border border-brand-100/90 bg-gradient-to-bl from-brand-50/60 via-white to-amber-50/40 p-7 shadow-sm md:p-10">
+    <div class="max-w-4xl border-s-4 border-accent-400 ps-6"><h2 class="text-2xl md:text-4xl">${esc(h.introTitle)}</h2><div class="mt-3 text-lg leading-8 text-slate-700">${h.intro}</div></div>
+  </div>
 </div></section>
 
-<section class="section bg-slate-50/80" aria-labelledby="services-title"><div class="container">
+<section class="section bg-section-warm border-y border-slate-200/70" aria-labelledby="services-title"><div class="container">
   <p class="eyebrow">خدماتنا</p>
   <h2 id="services-title" class="mt-3 text-2xl md:text-4xl">خدمات نقل العفش بالرياض</h2>
   <p class="mb-10 mt-3 max-w-2xl text-lg text-slate-600">كل خدمة لها صفحة تشرح طريقة العمل وما تحتاج معرفته قبل الحجز.</p>
@@ -92,35 +96,38 @@ function home() {
 
 <section class="section" aria-labelledby="why-title"><div class="container">
   <h2 id="why-title" class="text-2xl md:text-4xl">${esc(h.whyTitle)}</h2>
-  <ul class="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">${h.why.map((w) => `<li class="card"><span class="mb-4 inline-flex h-12 w-12 items-center justify-center rounded-xl bg-amber-50 text-accent-600 ring-1 ring-amber-200/70">${icon(w.icon)}</span><h3 class="text-lg font-extrabold text-brand-900">${esc(w.t)}</h3><p class="mt-2 leading-7 text-slate-600">${w.d}</p></li>`).join('')}</ul>
+  <ul class="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">${h.why.map((w) => `<li class="card"><span class="mb-4 inline-flex h-12 w-12 items-center justify-center rounded-xl bg-gradient-to-br from-amber-50 to-amber-100/80 text-accent-600 ring-1 ring-amber-200/80">${icon(w.icon)}</span><h3 class="text-lg font-extrabold text-brand-900">${esc(w.t)}</h3><p class="mt-2 leading-7 text-slate-600">${w.d}</p></li>`).join('')}</ul>
 </div></section>
 
-<section class="section bg-brand-50/70" aria-labelledby="process-title"><div class="container">
+<section class="section bg-brand-50/60 border-y border-brand-100/80" aria-labelledby="process-title"><div class="container">
   <h2 id="process-title" class="text-2xl md:text-4xl">كيف يتم نقل العفش معنا؟</h2>
-  <ol class="mt-10 grid gap-5 md:grid-cols-5">${h.process.map((p, i) => `<li class="relative rounded-2xl border border-brand-100 bg-white p-6 shadow-sm transition-shadow hover:shadow-md"><span class="mb-4 flex h-11 w-11 items-center justify-center rounded-full bg-brand-900 text-base font-extrabold text-accent-400 shadow-sm ring-4 ring-brand-50">${i + 1}</span><h3 class="text-base font-extrabold text-brand-900">${esc(p.t)}</h3><p class="mt-2 text-sm leading-7 text-slate-600">${p.d}</p></li>`).join('')}</ol>
+  <div class="relative mt-10">
+    <div class="pointer-events-none absolute inset-x-12 top-11 hidden h-0.5 bg-gradient-to-l from-brand-200 via-accent-400/60 to-brand-200 lg:block" aria-hidden="true"></div>
+    <ol class="relative grid gap-5 sm:grid-cols-2 lg:grid-cols-5">${h.process.map((p, i) => `<li class="relative rounded-2xl border border-brand-100 bg-white p-6 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-brand-200 hover:shadow-md"><span class="mb-4 flex h-11 w-11 items-center justify-center rounded-full bg-brand-900 text-base font-extrabold text-accent-400 shadow-sm ring-4 ring-brand-50">${i + 1}</span><h3 class="text-base font-extrabold text-brand-900">${esc(p.t)}</h3><p class="mt-2 text-sm leading-7 text-slate-600">${p.d}</p></li>`).join('')}</ol>
+  </div>
 </div></section>
 
 <section class="section"><div class="container grid gap-8 md:grid-cols-2">
-  ${h.highlights.map((x) => `<div class="rounded-2xl border border-slate-200/90 border-s-4 border-s-accent-400 bg-white p-7 shadow-sm"><h2 class="text-xl md:text-2xl">${esc(x.t)}</h2><p class="mt-3 leading-8 text-slate-700">${x.d}</p></div>`).join('')}
+  ${h.highlights.map((x) => `<div class="card border-s-4 border-s-accent-400 p-7"><h2 class="text-xl md:text-2xl">${esc(x.t)}</h2><p class="mt-3 leading-8 text-slate-700">${x.d}</p></div>`).join('')}
 </div></section>
 
-<section class="section bg-slate-50/80" aria-labelledby="areas-title"><div class="container">
+<section class="section bg-section-warm border-y border-slate-200/70" aria-labelledby="areas-title"><div class="container">
   <h2 id="areas-title" class="text-2xl md:text-4xl">نقل العفش بين أحياء الرياض</h2>
   <p class="mt-3 max-w-3xl text-lg leading-8 text-slate-600">${h.areasText}</p>
   <div class="mt-10 grid gap-6 md:grid-cols-2">${sectorBlocks}</div>
-  <p class="mt-8 text-slate-700">ونخدم كذلك أحياء <a href="/areas/west-riyadh/" class="font-bold text-brand-700 underline decoration-accent-400 underline-offset-4 hover:text-brand-900">غرب الرياض</a> مثل ظهرة لبن والسويدي والعريجاء.</p>
+  <p class="mt-8 text-slate-700">ونخدم كذلك أحياء <a href="/areas/west-riyadh/" class="font-bold text-brand-700 underline decoration-accent-400 decoration-2 underline-offset-4 hover:text-brand-900">غرب الرياض</a> مثل ظهرة لبن والسويدي والعريجاء.</p>
   <a href="/areas/" class="btn-ghost mt-8">${icon('pin', 'h-5 w-5')}دليل أحياء الرياض</a>
 </div></section>
 
 <section class="section" aria-labelledby="intercity-title"><div class="container">
   <h2 id="intercity-title" class="text-2xl md:text-4xl">نقل العفش من الرياض إلى مدن المملكة</h2>
   <p class="mt-3 max-w-3xl text-lg leading-8 text-slate-600">${h.intercityText}</p>
-  <ul class="mt-8 flex flex-wrap gap-3">${routes.map((r) => `<li><a href="/cities/${r.slug}/" class="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2.5 font-bold text-brand-700 shadow-sm transition-all duration-150 hover:-translate-y-0.5 hover:border-accent-400 hover:bg-amber-50 hover:text-brand-900 hover:shadow">${icon('route', 'h-5 w-5 text-accent-600')}الرياض ← ${r.city}</a></li>`).join('')}</ul>
+  <ul class="mt-8 flex flex-wrap gap-3">${routes.map((r) => `<li><a href="/cities/${r.slug}/" class="inline-flex items-center gap-2.5 rounded-xl border border-slate-200/90 bg-white px-4 py-3 font-bold text-brand-700 shadow-sm transition-all duration-150 hover:-translate-y-0.5 hover:border-accent-400 hover:bg-amber-50/70 hover:text-brand-900 hover:shadow-md">${icon('route', 'h-5 w-5 text-accent-600')}<span>الرياض ← ${r.city}</span></a></li>`).join('')}</ul>
 </div></section>
 
 <!-- Testimonials: intentionally omitted until genuine, verifiable customer reviews exist (see docs/missing-business-info.md). -->
 
-<section class="section bg-slate-50" aria-labelledby="blog-title"><div class="container">
+<section class="section bg-section-warm border-t border-slate-200/70" aria-labelledby="blog-title"><div class="container">
   <h2 id="blog-title" class="text-2xl md:text-4xl">أدلة تساعدك قبل النقل</h2>
   <div class="mt-10">${C.cardGrid(['furniture-moving-cost-riyadh', 'furniture-moving-checklist', 'how-to-pack-furniture'].map((s) => { const p = must(post(s), s); return { href: `/blog/${p.slug}/`, title: p.h1, text: p.description, icon: 'article', more: 'اقرأ الدليل' }; }))}</div>
 </div></section>
@@ -168,7 +175,7 @@ ${C.relatedBlock([
     { title: 'أحياء نخدمها بهذه الخدمة', links: rel.neighborhoods.map((x) => { const n = must(hood(x), x); return { href: `/areas/${n.slug}/`, text: `نقل عفش حي ${n.name}` }; }) },
     { title: 'أدلة ذات صلة', links: rel.posts.map((x) => { const p = must(post(x), x); return { href: `/blog/${p.slug}/`, text: p.h1 }; }) },
     { title: 'تصفح المزيد', links: [{ href: '/services/', text: 'جميع خدمات نقل العفش' }, { href: '/cities/', text: 'نقل العفش إلى مدن أخرى' }] },
-  ])}
+  ], `أحياء وأدلة مرتبطة بخدمة ${s.name}`)}
 ${C.ctaBlock(undefined, undefined, `السلام عليكم، أرغب في تسعيرة لخدمة ${s.name}.`)}`;
   return {
     path, title: s.title, description: s.description, body, crumbs,
@@ -200,6 +207,7 @@ function neighborhoodPage(n) {
   const crumbs = [HOME, HOODS, { name: `حي ${n.name}`, path }];
   const nearby = neighborhoods.filter((x) => x.sector === n.sector && x.slug !== n.slug);
   const main = `${C.contentBody(n.sections)}
+${region ? `<!--shared--><p class="mt-10 rounded-xl border border-slate-200 bg-slate-50 p-5 leading-8 text-slate-700">حي ${esc(n.name)} من أحياء ${esc(region.name)}. لمعرفة ما يميز النقل في الجهة كلها وبقية أحيائها، راجع صفحة <a class="font-bold text-brand-600 underline" href="/areas/${region.slug}/">نقل عفش ${esc(region.name)}</a>.</p><!--/shared-->` : ''}
 <h2 class="mb-6 mt-12 text-2xl md:text-[1.75rem]">خدماتنا لسكان حي ${esc(n.name)}</h2>
 ${C.cardGrid(n.services.map((x) => { const s = must(svc(x), x); return { href: `/services/${s.slug}/`, title: s.name, text: s.card, icon: s.icon }; }), 'sm:grid-cols-2')}`;
   const aside = sidebar(`أحياء أخرى في ${SECTORS[n.sector]}`, [
@@ -212,7 +220,7 @@ ${C.faqBlock(n.faqs, `أسئلة عن نقل العفش في حي ${n.name}`)}
 ${C.relatedBlock([
     { title: 'أدلة مفيدة', links: n.posts.map((x) => { const p = must(post(x), x); return { href: `/blog/${p.slug}/`, text: p.h1 }; }) },
     { title: 'تصفح المزيد', links: [{ href: '/areas/', text: 'دليل أحياء الرياض' }, { href: '/services/', text: 'جميع خدماتنا' }] },
-  ])}
+  ], `أدلة تفيدك قبل النقل في حي ${n.name}`)}
 ${C.ctaBlock(`نقل عفشك من أو إلى حي ${n.name}`, undefined, `السلام عليكم، أرغب في تسعيرة نقل عفش من/إلى حي ${n.name}.`)}`;
   return {
     path, title: n.title, description: n.description, body, crumbs,
@@ -246,7 +254,7 @@ ${C.faqBlock(r.faqs, `أسئلة عن نقل العفش في ${r.name}`)}
 ${C.relatedBlock([
     { title: 'أدلة مفيدة', links: r.posts.map((x) => { const p = must(post(x), x); return { href: `/blog/${p.slug}/`, text: p.h1 }; }) },
     { title: 'تصفح المزيد', links: [{ href: '/areas/', text: 'دليل أحياء الرياض' }, { href: '/services/', text: 'جميع خدماتنا' }, { href: '/cities/', text: 'نقل العفش خارج الرياض' }] },
-  ])}
+  ], `أدلة وروابط للنقل في ${r.name}`)}
 ${C.ctaBlock(`نقل عفشك في ${r.name}`, undefined, `السلام عليكم، أرغب في تسعيرة نقل عفش في ${r.name}.`)}`;
   return {
     path, title: r.title, description: r.description, body, crumbs,
@@ -292,7 +300,7 @@ ${C.faqBlock(r.faqs, `أسئلة عن نقل العفش إلى ${r.city}`)}
 ${C.relatedBlock([
     { title: 'خدمات تحتاجها للنقل الطويل', links: [{ href: '/cities/', text: 'نقل العفش خارج الرياض' }, { href: '/services/furniture-packing/', text: 'تغليف العفش' }, { href: '/services/furniture-storage/', text: 'تخزين العفش مؤقتًا' }] },
     { title: 'أدلة مفيدة', links: [{ href: '/blog/moving-between-saudi-cities/', text: must(post('moving-between-saudi-cities'), 'x').h1 }, { href: '/blog/how-to-pack-furniture/', text: must(post('how-to-pack-furniture'), 'x').h1 }] },
-  ])}
+  ], `خدمات وأدلة للنقل إلى ${r.city}`)}
 ${C.ctaBlock(`انقل عفشك إلى ${r.city}`, undefined, `السلام عليكم، أرغب في تسعيرة نقل عفش من الرياض إلى ${r.city}.`)}`;
   return {
     path, title: r.title, description: r.description, body, crumbs,
@@ -310,7 +318,7 @@ function blogIndex() {
   const crumbs = [HOME, BLOG];
   const used = Object.keys(CATEGORIES).filter((k) => posts.some((x) => x.category === k));
   const body = `${C.hero({ h1: p.h1, lead: p.lead, crumbs })}
-<div class="section"><div class="container">${used.map((k) => `<section class="mt-12 first:mt-0" aria-labelledby="cat-${k}"><h2 id="cat-${k}" class="mb-6 text-2xl">${CATEGORIES[k]}</h2>${C.cardGrid(posts.filter((x) => x.category === k).map((x) => ({ href: `/blog/${x.slug}/`, title: x.h1, text: x.description, icon: 'article', more: 'اقرأ المقال' })))}</section>`).join('')}</div></div>
+<div class="section"><div class="container">${used.map((k) => `<section class="mt-12 first:mt-0" aria-labelledby="cat-${k}"><h2 id="cat-${k}" class="mb-6 text-2xl">${CATEGORIES[k]}</h2>${C.cardGrid(posts.filter((x) => x.category === k).map((x) => ({ href: `/blog/${x.slug}/`, title: x.h1, text: x.description, icon: 'article', more: 'اقرأ المقال' })))}</section>`).join('')}${p.body ? `<div class="prose-ar mt-14">${p.body}</div>` : ''}</div></div>
 ${C.ctaBlock()}`;
   return {
     path: '/blog/', title: p.title, description: p.description, body, crumbs, webPageType: 'CollectionPage',
@@ -323,14 +331,14 @@ function postPage(p) {
   const crumbs = [HOME, BLOG, { name: p.h1, path }];
   const published = p.published || C.config.contentDate;
   const updated = p.updated || published;
-  const meta = `<!--shared--><p class="mb-8 flex flex-wrap gap-x-6 gap-y-1 text-sm text-slate-500"><span>التصنيف: ${CATEGORIES[p.category]}</span><span>نُشر: <time datetime="${published}">${fmtDate(published)}</time></span>${updated !== published ? `<span>آخر تحديث: <time datetime="${updated}">${fmtDate(updated)}</time></span>` : ''}<span>بواسطة: ${esc(B.name)}</span></p><!--/shared-->`;
+  const meta = `<!--shared--><p class="mb-8 flex flex-wrap items-center gap-x-5 gap-y-2 rounded-xl border border-slate-200/80 bg-slate-50/80 px-4 py-3 text-sm text-slate-600"><span>التصنيف: <strong class="text-brand-800">${CATEGORIES[p.category]}</strong></span><span class="text-slate-300" aria-hidden="true">|</span><span>نُشر: <time datetime="${published}">${fmtDate(published)}</time></span>${updated !== published ? `<span class="text-slate-300" aria-hidden="true">|</span><span>آخر تحديث: <time datetime="${updated}">${fmtDate(updated)}</time></span>` : ''}<span class="text-slate-300" aria-hidden="true">|</span><span>بواسطة: ${esc(B.name)}</span></p><!--/shared-->`;
   const body = `${C.hero({ h1: p.h1, lead: p.lead, crumbs, eyebrow: CATEGORIES[p.category], ctaText: 'استشرنا في نقلك' })}
 <article class="section"><div class="container max-w-4xl">${meta}${C.contentBody(p.sections, { toc: p.sections.length >= 4 })}</div></article>
-${C.faqBlock(p.faqs)}
+${C.faqBlock(p.faqs, `أسئلة حول ${p.keyword}`)}
 ${C.relatedBlock([
     { title: 'خدمات مرتبطة بهذا الدليل', links: p.relatedServices.map((x) => { const s = must(svc(x), x); return { href: `/services/${s.slug}/`, text: s.name }; }) },
     { title: 'اقرأ أيضًا', links: p.relatedPosts.map((x) => { const q = must(post(x), x); return { href: `/blog/${q.slug}/`, text: q.h1 }; }) },
-  ])}
+  ], `خدمات وأدلة في ${CATEGORIES[p.category]}`)}
 ${C.ctaBlock()}`;
   const schema = [{
     '@type': 'Article', '@id': `${abs(path)}#article`, headline: p.h1, description: p.description,
@@ -361,25 +369,25 @@ function contactPage() {
   const endpoint = C.config.contactForm.endpoint;
   // No email line at all until the business has a real address (owner, 2026-12-09: none yet).
   const email = isReal(B.email)
-    ? `<li><a class="flex gap-3 font-bold text-brand-700 hover:text-brand-900" href="mailto:${esc(B.email)}">${icon('mail', 'h-6 w-6 shrink-0 text-accent-600')}<span dir="ltr">${esc(B.email)}</span></a></li>` : '';
+    ? `<li><a class="flex items-center gap-3.5 rounded-2xl border border-slate-200/90 bg-white p-4 font-bold text-brand-700 shadow-sm transition-all hover:border-brand-300 hover:text-brand-900 hover:shadow-md" href="mailto:${esc(B.email)}"><span class="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-brand-50 text-accent-600">${icon('mail', 'h-6 w-6')}</span><span dir="ltr">${esc(B.email)}</span></a></li>` : '';
   const addr = B.address && isReal(B.address.street)
-    ? `<li class="flex gap-3">${icon('pin', 'h-6 w-6 shrink-0 text-accent-600')}<span>${esc([B.address.street, B.address.district, B.address.city].filter(Boolean).join('، '))}</span></li>` : '';
-  const hours = isReal(B.hours) ? `<li class="flex gap-3">${icon('clock', 'h-6 w-6 shrink-0 text-accent-600')}<span>${esc(B.hours)}</span></li>` : '';
+    ? `<li class="flex items-center gap-3.5 rounded-2xl border border-slate-200/90 bg-white p-4 shadow-sm"><span class="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-brand-50 text-accent-600">${icon('pin', 'h-6 w-6')}</span><span>${esc([B.address.street, B.address.district, B.address.city].filter(Boolean).join('، '))}</span></li>` : '';
+  const hours = isReal(B.hours) ? `<li class="flex items-center gap-3.5 rounded-2xl border border-slate-200/90 bg-white p-4 shadow-sm"><span class="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-brand-50 text-accent-600">${icon('clock', 'h-6 w-6')}</span><span>${esc(B.hours)}</span></li>` : '';
   const options = services.map((s) => `<option>${esc(s.name)}</option>`).join('') + '<option>نقل العفش خارج الرياض</option><option>أخرى</option>';
-  const field = (id, label, input) => `<div><label for="${id}" class="mb-1.5 block font-bold text-brand-900">${label}</label>${input}</div>`;
-  const inputCls = 'block w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-base focus:border-brand-600 focus:outline-none focus:ring-2 focus:ring-brand-200';
+  const field = (id, label, input) => `<div><label for="${id}" class="mb-1.5 block text-sm font-bold text-brand-900">${label}</label>${input}</div>`;
+  const inputCls = 'block w-full rounded-xl border border-slate-300/90 bg-slate-50/40 px-4 py-3 text-base transition-colors focus:border-brand-600 focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-200';
   const body = `${C.hero({ h1: p.h1, lead: p.lead, crumbs })}
-<section class="section"><div class="container grid gap-12 lg:grid-cols-[1fr_1.3fr]">
+<section class="section bg-section-warm"><div class="container grid gap-12 lg:grid-cols-[1fr_1.3fr]">
   <div>
     <h2 class="text-2xl">وسائل التواصل</h2>
-    <ul class="mt-6 space-y-5 text-lg">
-      <li><a class="flex gap-3 font-bold text-brand-700 hover:text-brand-900" href="${C.phoneHref}" data-track="phone">${icon('phone', 'h-6 w-6 shrink-0 text-accent-600')}<span dir="ltr">${esc(C.phoneLabel)}</span></a></li>
-      <li><a class="flex gap-3 font-bold text-brand-700 hover:text-brand-900" href="${C.waHref()}" rel="noopener" data-track="whatsapp">${icon('whatsapp', 'h-6 w-6 shrink-0 text-accent-600')}<span>محادثة واتساب</span></a></li>
+    <ul class="mt-6 space-y-4 text-base sm:text-lg">
+      <li><a class="flex items-center gap-3.5 rounded-2xl border border-slate-200/90 bg-white p-4 font-bold text-brand-700 shadow-sm transition-all hover:border-brand-300 hover:text-brand-900 hover:shadow-md" href="${C.phoneHref}" data-track="phone"><span class="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-brand-50 text-accent-600">${icon('phone', 'h-6 w-6')}</span><span dir="ltr">${esc(C.phoneLabel)}</span></a></li>
+      <li><a class="flex items-center gap-3.5 rounded-2xl border border-slate-200/90 bg-white p-4 font-bold text-brand-700 shadow-sm transition-all hover:border-brand-300 hover:text-brand-900 hover:shadow-md" href="${C.waHref()}" rel="noopener" data-track="whatsapp"><span class="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-emerald-50 text-whats-600">${icon('whatsapp', 'h-6 w-6')}</span><span>محادثة واتساب</span></a></li>
       ${email}${addr}${hours}
     </ul>
     <div class="prose-ar mt-10">${p.aside}</div>
   </div>
-  <div class="rounded-2xl border border-slate-200/90 bg-white p-6 shadow-md md:p-8">
+  <div class="rounded-2xl border border-slate-200/90 border-t-4 border-t-accent-400 bg-white p-6 shadow-md md:p-8">
     <h2 class="text-2xl">نموذج طلب تسعيرة</h2>
     <p class="mt-2 text-slate-600">${endpoint ? 'املأ البيانات وسنتواصل معك.' : 'عند الإرسال تُفتح محادثة واتساب برسالة جاهزة تحتوي على بياناتك.'}</p>
     <form class="mt-6 grid gap-5 sm:grid-cols-2" ${endpoint ? `action="${esc(endpoint)}" method="post"` : 'action="#" method="post"'} data-contact-form novalidate>
