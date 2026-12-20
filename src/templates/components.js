@@ -104,7 +104,7 @@ const FOOTER_SERVICES = [
   ['/services/furniture-dismantling/', 'فك الأثاث'],
   ['/services/furniture-installation/', 'تركيب الأثاث'],
   ['/services/furniture-storage/', 'تخزين العفش'],
-  ['/services/furniture-lifting/', 'رفع العفش بالونش'],
+  ['/services/furniture-lifting/', 'رفع العفش بدون مصعد'],
   // All 12 services are linked site-wide so none depends on a few contextual links (SEO audit T17, 2026-12-09).
   ['/services/furniture-lowering/', 'تنزيل العفش من الأدوار العليا'],
   ['/services/kitchen-dismantling-installation/', 'فك وتركيب المطابخ'],
@@ -136,7 +136,7 @@ function footer() {
     </div>
     ${col('خدماتنا', [...FOOTER_SERVICES, ['/services/', 'جميع الخدمات']], 'lg:col-span-2', 'grid grid-cols-2 gap-x-6 gap-y-2.5')}
     ${col('مناطق الخدمة', [['/areas/', 'أحياء الرياض'], ['/areas/north-riyadh/', 'شمال الرياض'], ['/areas/east-riyadh/', 'شرق الرياض'], ['/areas/south-riyadh/', 'جنوب الرياض'], ['/areas/west-riyadh/', 'غرب الرياض'], ['/cities/', 'نقل العفش خارج الرياض'], ['/cities/riyadh-to-jeddah/', 'من الرياض إلى جدة'], ['/cities/riyadh-to-dammam/', 'من الرياض إلى الدمام']])}
-    ${col('الشركة', [['/about/', 'من نحن'], ['/blog/', 'المدونة'], ['/faq/', 'الأسئلة الشائعة'], ['/contact/', 'تواصل معنا'], ['/privacy-policy/', 'سياسة الخصوصية'], ['/terms-and-conditions/', 'الشروط والأحكام']])}
+    ${col('الشركة', [['/about/', 'من نحن'], ['/prices/', 'الأسعار'], ['/blog/', 'المدونة'], ['/faq/', 'الأسئلة الشائعة'], ['/contact/', 'تواصل معنا'], ['/privacy-policy/', 'سياسة الخصوصية'], ['/terms-and-conditions/', 'الشروط والأحكام']])}
   </div>
   <div class="container mt-12 border-t border-white/10 pt-6 text-center text-xs leading-6 text-brand-300">
     ${cr}
@@ -245,7 +245,7 @@ function figure(img) {
 /* ---------------------------------------------------------------- structured data */
 function businessNode() {
   const node = {
-    '@type': 'MovingCompany',
+    '@type': 'Organization', // LocalBusiness types need a real address (seo/SITE-SPEC.md §5.6)
     '@id': `${SITE}/#business`,
     name: B.name,
     alternateName: B.nameEn,

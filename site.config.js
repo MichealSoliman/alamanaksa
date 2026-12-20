@@ -34,7 +34,7 @@ module.exports = {
     commercialRegistration: 'TODO_CR_NUMBER',
 
     // Real working hours, e.g. 'يوميًا من 8 صباحًا حتى 10 مساءً'. null = hidden.
-    hours: null,
+    hours: 'نعمل 24 ساعة على مدار اليوم', // owner, 2026-12-20
 
     // Real profiles only (Google Business Profile, Instagram, X, Snapchat, TikTok ...).
     sameAs: [],
@@ -62,5 +62,6 @@ module.exports = {
 
   // Date the current content was written/last genuinely revised (used for sitemap lastmod
   // when a page does not set its own `updated`). Change ONLY when content really changes.
-  contentDate: '2026-12-08',
+  contentDate: '2026-12-08', // first publication (used as article publish date)
+  modifiedDate: '2026-12-20', // last real content change (sitemap lastmod)
 };

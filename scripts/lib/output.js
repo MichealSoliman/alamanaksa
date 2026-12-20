@@ -11,7 +11,9 @@ const ROOT = path.resolve(__dirname, '..', '..');
 // Top-level folders produced by the build (page sections + compiled assets).
 const GENERATED_DIRS = [
   'about', 'contact', 'faq', 'privacy-policy', 'terms-and-conditions',
-  'services', 'areas', 'cities', 'blog', 'assets', '.well-known',
+  'services', 'areas', 'cities', 'blog',
+  'prices', 'best-moving-company-riyadh', 'cheapest-moving-company-riyadh',
+  'assets', '.well-known',
 ];
 
 // Root-level files produced by the build.

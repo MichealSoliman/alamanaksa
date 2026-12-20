@@ -161,7 +161,7 @@ for (const p of pages) {
     try { const j = JSON.parse(raw); graph = graph.concat(j['@graph'] || [j]); } catch (e) { err('invalid-structured-data', p.urlPath, `JSON-LD parse error: ${e.message}`); }
   }
   const types = graph.map((n) => n['@type']).flat();
-  const need = ['WebSite', 'MovingCompany'];
+  const need = ['WebSite', 'Organization'];
   if (p.urlPath !== '/') need.push('BreadcrumbList');
   if (/^\/services\/.+\/$/.test(p.urlPath) || /^\/neighborhoods\/.+\/$/.test(p.urlPath) || /^\/intercity-moving\/.+\/$/.test(p.urlPath)) need.push('Service');
   if (/^\/blog\/.+\/$/.test(p.urlPath)) need.push('Article');

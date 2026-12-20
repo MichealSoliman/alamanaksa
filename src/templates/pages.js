@@ -8,6 +8,7 @@ const regions = require('../content/regions.js');
 const routes = require('../content/routes.js');
 const posts = require('../content/posts.js');
 const core = require('../content/core.js');
+const landing = require('../content/landing.js');
 
 const { esc, icon, B, abs, SITE, isReal } = C;
 const { SECTORS } = neighborhoods;
@@ -136,7 +137,7 @@ ${C.faqBlock(h.faqs, 'أسئلة شائعة عن نقل العفش بالريا�
 ${C.ctaBlock()}`;
 
   return {
-    path: '/', title: h.title, description: h.description, body, updated: C.config.contentDate,
+    path: '/', title: h.title, description: h.description, body, updated: C.config.modifiedDate,
     schema: [C.faqNode('/', h.faqs)],
   };
 }
@@ -174,7 +175,7 @@ ${C.faqBlock(s.faqs, `أسئلة شائعة عن ${s.name}`)}
 ${C.relatedBlock([
     { title: 'أحياء نخدمها بهذه الخدمة', links: rel.neighborhoods.map((x) => { const n = must(hood(x), x); return { href: `/areas/${n.slug}/`, text: `نقل عفش حي ${n.name}` }; }) },
     { title: 'أدلة ذات صلة', links: rel.posts.map((x) => { const p = must(post(x), x); return { href: `/blog/${p.slug}/`, text: p.h1 }; }) },
-    { title: 'تصفح المزيد', links: [{ href: '/services/', text: 'جميع خدمات نقل العفش' }, { href: '/cities/', text: 'نقل العفش إلى مدن أخرى' }] },
+    { title: 'تصفح المزيد', links: [{ href: '/prices/', text: 'أسعار نقل العفش بالرياض' }, { href: '/services/', text: 'جميع خدمات نقل العفش' }, { href: '/cities/', text: 'نقل العفش إلى مدن أخرى' }] },
   ], `أحياء وأدلة مرتبطة بخدمة ${s.name}`)}
 ${C.ctaBlock(undefined, undefined, `السلام عليكم، أرغب في تسعيرة لخدمة ${s.name}.`)}`;
   return {
@@ -219,7 +220,7 @@ ${twoCol(main, aside)}
 ${C.faqBlock(n.faqs, `أسئلة عن نقل العفش في حي ${n.name}`)}
 ${C.relatedBlock([
     { title: 'أدلة مفيدة', links: n.posts.map((x) => { const p = must(post(x), x); return { href: `/blog/${p.slug}/`, text: p.h1 }; }) },
-    { title: 'تصفح المزيد', links: [{ href: '/areas/', text: 'دليل أحياء الرياض' }, { href: '/services/', text: 'جميع خدماتنا' }] },
+    { title: 'تصفح المزيد', links: [{ href: '/prices/', text: 'تكلفة نقل العفش وما يحددها' }, { href: '/areas/', text: 'دليل أحياء الرياض' }, { href: '/services/', text: 'جميع خدماتنا' }] },
   ], `أدلة تفيدك قبل النقل في حي ${n.name}`)}
 ${C.ctaBlock(`نقل عفشك من أو إلى حي ${n.name}`, undefined, `السلام عليكم، أرغب في تسعيرة نقل عفش من/إلى حي ${n.name}.`)}`;
   return {
@@ -253,7 +254,7 @@ ${twoCol(main, aside)}
 ${C.faqBlock(r.faqs, `أسئلة عن نقل العفش في ${r.name}`)}
 ${C.relatedBlock([
     { title: 'أدلة مفيدة', links: r.posts.map((x) => { const p = must(post(x), x); return { href: `/blog/${p.slug}/`, text: p.h1 }; }) },
-    { title: 'تصفح المزيد', links: [{ href: '/areas/', text: 'دليل أحياء الرياض' }, { href: '/services/', text: 'جميع خدماتنا' }, { href: '/cities/', text: 'نقل العفش خارج الرياض' }] },
+    { title: 'تصفح المزيد', links: [{ href: '/best-moving-company-riyadh/', text: 'كيف تختار أفضل شركة نقل عفش؟' }, { href: '/prices/', text: 'كم سعر نقل العفش بالرياض؟' }, { href: '/areas/', text: 'دليل أحياء الرياض' }, { href: '/services/', text: 'جميع خدماتنا' }, { href: '/cities/', text: 'نقل العفش خارج الرياض' }] },
   ], `أدلة وروابط للنقل في ${r.name}`)}
 ${C.ctaBlock(`نقل عفشك في ${r.name}`, undefined, `السلام عليكم، أرغب في تسعيرة نقل عفش في ${r.name}.`)}`;
   return {
@@ -298,7 +299,7 @@ function routePage(r) {
 ${twoCol(C.contentBody(r.sections) + confirm, aside)}
 ${C.faqBlock(r.faqs, `أسئلة عن نقل العفش إلى ${r.city}`)}
 ${C.relatedBlock([
-    { title: 'خدمات تحتاجها للنقل الطويل', links: [{ href: '/cities/', text: 'نقل العفش خارج الرياض' }, { href: '/services/furniture-packing/', text: 'تغليف العفش' }, { href: '/services/furniture-storage/', text: 'تخزين العفش مؤقتًا' }] },
+    { title: 'خدمات تحتاجها للنقل الطويل', links: [{ href: '/cities/', text: 'نقل العفش خارج الرياض' }, { href: '/services/furniture-packing/', text: 'تغليف العفش' }, { href: '/services/furniture-storage/', text: 'تخزين العفش مؤقتًا' }, { href: '/prices/', text: 'كيف يُحسب سعر نقل العفش؟' }] },
     { title: 'أدلة مفيدة', links: [{ href: '/blog/moving-between-saudi-cities/', text: must(post('moving-between-saudi-cities'), 'x').h1 }, { href: '/blog/how-to-pack-furniture/', text: must(post('how-to-pack-furniture'), 'x').h1 }] },
   ], `خدمات وأدلة للنقل إلى ${r.city}`)}
 ${C.ctaBlock(`انقل عفشك إلى ${r.city}`, undefined, `السلام عليكم، أرغب في تسعيرة نقل عفش من الرياض إلى ${r.city}.`)}`;
@@ -361,6 +362,24 @@ ${C.ctaBlock()}`;
   const schema = [];
   if (p.faqs) schema.push(C.faqNode(p.path, p.faqs));
   return { path: p.path, title: p.title, description: p.description, body, crumbs, schema, webPageType: p.webPageType };
+}
+
+/** Commercial landing pages (/prices/, /best-…/, /cheapest-…/) — content in src/content/landing.js. */
+function landingPage(p) {
+  const crumbs = [HOME, { name: p.crumb, path: p.path }];
+  const body = `${C.hero({ h1: p.h1, lead: p.lead, crumbs })}
+<section class="section"><div class="container max-w-4xl">${C.contentBody(p.sections)}</div></section>
+${C.faqBlock(p.faqs, p.faqTitle)}
+${C.relatedBlock([{ title: 'اقرأ أيضًا', links: p.related.map(([href, text]) => ({ href, text })) }], 'صفحات تساعدك على القرار')}
+${C.ctaBlock()}`;
+  const schema = [C.faqNode(p.path, p.faqs)];
+  if (p.offerFrom) {
+    schema.push({
+      ...C.serviceNode(p.path, 'نقل العفش بالرياض', p.description, 'نقل العفش'),
+      offers: { '@type': 'Offer', url: abs(p.path), priceSpecification: { '@type': 'PriceSpecification', minPrice: p.offerFrom, priceCurrency: 'SAR' } },
+    });
+  }
+  return { path: p.path, title: p.title, description: p.description, body, crumbs, schema };
 }
 
 function contactPage() {
@@ -431,6 +450,7 @@ function allPages() {
     { group: 'pages', ...simplePage('faq') },
     { group: 'pages', ...simplePage('privacy') },
     { group: 'pages', ...simplePage('terms') },
+    ...landing.map((l) => ({ group: 'pages', keyword: l.keyword, ...landingPage(l) })),
     { group: 'services', ...servicesIndex() },
     ...services.map((s) => ({ group: 'services', keyword: s.keyword, ...servicePage(s) })),
     { group: 'neighborhoods', ...neighborhoodsIndex() },

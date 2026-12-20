@@ -115,7 +115,7 @@ write('favicon.ico', icoFromPNGs([{ size: 16, data: iconPNG(16) }, { size: 32, d
 /* ------------------------------------------------ 3. crawl / platform files */
 const indexable = pages.filter((p) => !p.noIndex);
 const GROUPS = ['pages', 'services', 'neighborhoods', 'intercity', 'blog'];
-const lastmod = (p) => p.updated || config.contentDate;
+const lastmod = (p) => p.updated || config.modifiedDate || config.contentDate;
 const urlset = (list) => `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${list.map((p) => `  <url><loc>${SITE}${p.path}</loc><lastmod>${lastmod(p)}</lastmod></url>`).join('\n')}
@@ -286,6 +286,7 @@ services.forEach((s) => add(`/services/${s.slug}/`, { type: 'service', ...pick(s
 neighborhoods.forEach((n) => add(`/areas/${n.slug}/`, { type: 'neighborhood', ...pick(n), intent: 'commercial-local', note: n.rationale }));
 regions.forEach((r) => add(`/areas/${r.slug}/`, { type: 'region-hub', ...pick(r), intent: 'commercial-local (region)', note: r.rationale }));
 routes.forEach((r) => add(`/cities/${r.slug}/`, { type: 'intercity-route', ...pick(r), intent: 'commercial (route)', note: r.rationale }));
+require('../src/content/landing.js').forEach((l) => add(l.path, { type: 'landing', ...pick(l), intent: 'commercial (compare / price)' }));
 posts.forEach((p) => add(`/blog/${p.slug}/`, { type: 'blog-article', ...pick(p), intent: 'informational' }));
 function pick(o) { return { keyword: o.keyword || '', secondary: o.secondary || [] }; }
 
@@ -295,8 +296,8 @@ const RISK = {
   '/cities/': 'C2: owns "نقل عفش خارج الرياض"; no /services/intercity-moving/ page exists by design.',
   '/services/furniture-lifting/': 'C7: adjacent to /services/furniture-lowering/. Monitor in GSC; merge with 301 if Google ranks one URL for both.',
   '/services/furniture-lowering/': 'C7: adjacent to /services/furniture-lifting/. Monitor in GSC.',
-  '/blog/furniture-lifting-guide/': 'C8: informational ("when do I need a winch"); links to the lifting/lowering services.',
-  '/blog/furniture-moving-cost-riyadh/': 'C3: consolidated prices-2026 topic here. Owns "أسعار نقل العفش بالرياض" (informational, no prices published).',
+  '/blog/furniture-lifting-guide/': 'C8: informational ("when do I need a winch"); states that the company has no crane.',
+  '/blog/furniture-moving-cost-riyadh/': 'C5 (2026-12-20): re-scoped to comparing quotes; /prices/ owns price and cost keywords.',
   '/cities/riyadh-to-dammam/': 'Neighbouring destination to Khobar; differentiated (job relocation vs. gated compounds). Cross-linked.',
   '/cities/riyadh-to-khobar/': 'Neighbouring destination to Dammam; differentiated (gated compounds/permits). Cross-linked.',
   '/blog/apartment-to-apartment-moving/': 'Informational twin of /services/apartment-moving/; links to it.',
