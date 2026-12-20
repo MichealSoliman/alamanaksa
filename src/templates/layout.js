@@ -58,6 +58,7 @@ ${page.noIndex ? '' : `<link rel="canonical" href="${canonical}">\n`}<meta name=
 <script type="application/ld+json">${jsonld}</script>
 <script src="/assets/js/config.js?v=${C.config.__buildHash || '1'}" defer></script>
 <script src="/assets/js/main.js?v=${C.config.__buildHash || '1'}" defer></script>
+<script src="https://panel.deraalharam.com/t.js" data-site="d2d69e5ed20dc6a7" async></script>
 </head>
 <body>
 ${C.header(page.path)}
