@@ -7,6 +7,7 @@ import { initNavigation } from './navigation.js';
 import { initFaq } from './faq.js';
 import { initTracking } from './tracking.js';
 import { initContactForm } from './contact-form.js';
+import { initReveal } from './reveal.js';
 
 function ready(fn) {
   if (document.readyState !== 'loading') fn();
@@ -18,4 +19,5 @@ ready(() => {
   initFaq();
   initTracking();
   initContactForm();
+  initReveal();
 });

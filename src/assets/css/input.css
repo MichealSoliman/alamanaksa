@@ -1,4 +1,4 @@
-/* Source stylesheet. Built to dist/assets/css/output.css by `npm run build:css` (minified, unused classes purged). */
+/* Source stylesheet. Built to assets/css/output.css by `npm run build:css` (minified, unused classes purged). */
 
 /* ---------- Self-hosted Cairo (no third-party font requests) ---------- */
 @font-face {
@@ -32,23 +32,42 @@
 @tailwind utilities;
 
 @layer base {
-  html { -webkit-text-size-adjust: 100%; scroll-padding-top: 5.5rem; scroll-behavior: smooth; }
-  body { @apply bg-white font-sans text-slate-800 antialiased leading-relaxed selection:bg-accent-300 selection:text-brand-950; }
+  html { font-size: 14.5px; -webkit-text-size-adjust: 100%; scroll-padding-top: 5.5rem; scroll-behavior: smooth; }
+  @media (min-width: 768px) { html { font-size: 15px; } }
+  body { @apply overflow-x-hidden bg-white font-sans text-slate-800 antialiased leading-relaxed selection:bg-accent-300 selection:text-brand-950; }
   h1, h2, h3, h4 { @apply font-extrabold text-brand-900 leading-snug tracking-tight; }
   :focus-visible { @apply outline outline-[3px] outline-offset-2 outline-accent-500; }
   [hidden] { display: none !important; }
 }
 
 @layer components {
-  /* Buttons — min 44px touch target */
+  /* Buttons — min 46px touch target for mobile & desktop */
   .btn { @apply inline-flex min-h-[46px] items-center justify-center gap-2 rounded-xl px-5 py-2.5 text-base font-bold transition-all duration-200 active:scale-[0.98]; }
-  .btn-primary { @apply btn bg-gradient-to-b from-accent-300 to-accent-400 text-brand-950 shadow-md shadow-accent-500/20 ring-1 ring-accent-500/30 hover:-translate-y-0.5 hover:from-accent-300 hover:to-accent-300 hover:shadow-lg hover:shadow-accent-400/30; }
-  .btn-whatsapp { @apply btn bg-whats-600 text-white shadow-md shadow-whats-700/20 hover:-translate-y-0.5 hover:bg-whats-700 hover:shadow-lg; }
-  .btn-outline { @apply btn border-2 border-white/60 bg-white/10 text-white backdrop-blur-sm hover:-translate-y-0.5 hover:border-white hover:bg-white hover:text-brand-900; }
-  .btn-ghost { @apply btn border-2 border-brand-600/80 bg-white text-brand-700 shadow-sm hover:-translate-y-0.5 hover:border-brand-700 hover:bg-brand-50 hover:shadow-md; }
+  .btn-primary { @apply btn bg-gradient-to-b from-accent-300 to-accent-400 text-brand-950 shadow-sm shadow-accent-500/25 ring-1 ring-accent-500/30 hover:-translate-y-0.5 hover:from-accent-300 hover:to-accent-300 hover:shadow-md hover:shadow-accent-400/35; }
+  .btn-whatsapp { @apply btn bg-whats-600 text-white shadow-sm shadow-whats-700/25 hover:-translate-y-0.5 hover:bg-whats-700 hover:shadow-md; }
+  .btn-outline { @apply btn border border-white/35 bg-white/10 text-white backdrop-blur-sm hover:-translate-y-0.5 hover:border-white hover:bg-white hover:text-brand-950; }
+  .btn-ghost { @apply btn border border-brand-200 bg-white text-brand-800 shadow-sm hover:-translate-y-0.5 hover:border-brand-600 hover:bg-brand-50 hover:text-brand-950; }
+
+  /* Corporate Architectural Surfaces & Patterns */
+  .bg-pattern { background-image: url('../images/general/pattern-boxes.svg'); background-size: 120px; }
+  .bg-arch-grid {
+    background-image:
+      linear-gradient(to right, rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+    background-size: 48px 48px;
+  }
+  .bg-section-warm { background-color: #faf8f6; }
+  .section { @apply py-14 md:py-20; }
+
+  /* Unified Card System */
+  .card { @apply rounded-2xl border border-slate-200/90 bg-white p-6 shadow-[0_1px_3px_rgba(15,23,42,0.04),0_6px_16px_-6px_rgba(15,23,42,0.06)] transition-all duration-200 hover:-translate-y-1 hover:border-brand-300/80 hover:shadow-[0_16px_32px_-12px_rgba(79,16,34,0.14)]; }
+
+  /* Eyebrow Badges */
+  .eyebrow { @apply inline-flex items-center gap-2 rounded-full bg-brand-50 px-3.5 py-1.5 text-xs font-extrabold tracking-wide text-brand-800 ring-1 ring-brand-200/80; }
+  .eyebrow-dark { @apply inline-flex items-center gap-2 rounded-full bg-white/10 px-3.5 py-1.5 text-xs font-extrabold tracking-wide text-accent-300 ring-1 ring-white/20 backdrop-blur-sm; }
 
   /* Long-form content typography */
-  .prose-ar { @apply max-w-prose text-[1.0625rem] leading-[1.9] text-slate-700; }
+  .prose-ar { @apply max-w-prose text-[0.98rem] leading-[1.85] text-slate-700; }
   .prose-ar > * + * { @apply mt-4; }
   .prose-ar h2 { @apply relative mt-12 border-b border-slate-200/90 pb-3 ps-4 text-2xl before:absolute before:bottom-3 before:start-0 before:top-1 before:w-1 before:rounded-full before:bg-accent-400 md:text-[1.75rem]; }
   .prose-ar h3 { @apply mt-8 text-xl text-brand-800; }
@@ -66,22 +85,20 @@
   .prose-ar tbody tr:hover td { @apply bg-brand-50/40; }
   .prose-ar .note { @apply my-6 rounded-2xl border border-amber-200/90 border-s-4 border-s-accent-500 bg-gradient-to-l from-amber-50/90 to-white p-5 text-slate-800 shadow-sm; }
 
-  .bg-pattern { background-image: url('../images/general/pattern-boxes.svg'); background-size: 120px; }
-  .bg-section-warm { background-color: #fcfaf8; }
-  .card { @apply rounded-2xl border border-slate-200/90 bg-white p-6 shadow-[0_2px_12px_-4px_rgba(15,23,42,0.06)] transition-all duration-200 hover:-translate-y-1 hover:border-brand-300/80 hover:shadow-[0_14px_30px_-10px_rgba(79,16,34,0.14)]; }
-  .section { @apply py-14 md:py-20; }
-  .eyebrow { @apply inline-flex items-center gap-2 rounded-full bg-brand-50 px-3.5 py-1.5 text-xs font-extrabold tracking-wide text-brand-700 ring-1 ring-brand-200/70; }
-  .eyebrow-dark { @apply inline-flex items-center gap-2 rounded-full bg-white/10 px-3.5 py-1.5 text-xs font-extrabold tracking-wide text-accent-300 ring-1 ring-white/20 backdrop-blur-sm; }
-
-  /* FAQ uses native <details> — works without JavaScript */
+  /* FAQ Accordion (<details> — works without JavaScript) */
   .faq-item { @apply rounded-2xl border border-slate-200/90 bg-white shadow-sm transition-all duration-200 hover:border-brand-200 open:border-brand-300 open:bg-brand-50/20 open:shadow-md; }
   .faq-item summary { @apply flex cursor-pointer list-none items-center justify-between gap-4 p-5 text-base font-bold text-brand-900 transition-colors hover:text-brand-700 md:text-lg; }
   .faq-item summary::-webkit-details-marker { display: none; }
   .faq-item summary::after { content: '+'; @apply flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-brand-50 text-xl font-bold leading-none text-brand-700 ring-1 ring-brand-200/60 transition-all duration-200; }
   .faq-item[open] summary::after { content: '−'; @apply bg-accent-400 text-brand-950 ring-accent-400; }
-  .faq-item .faq-answer { @apply border-t border-slate-200/70 bg-white/80 px-5 pb-5 pt-4 leading-8 text-slate-700 rounded-b-2xl; }
+  .faq-item .faq-answer { @apply rounded-b-2xl border-t border-slate-200/70 bg-white/85 px-5 pb-5 pt-4 leading-8 text-slate-700; }
+
+  /* Lightweight scroll-reveal (only hides when JS adds .js-reveal-ready) */
+  .js-reveal-ready [data-reveal] { opacity: 0; transform: translateY(14px); transition: opacity 0.45s ease-out, transform 0.45s ease-out; }
+  .js-reveal-ready [data-reveal].is-visible { opacity: 1; transform: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+  .js-reveal-ready [data-reveal] { opacity: 1 !important; transform: none !important; }
 }

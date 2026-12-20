@@ -55,19 +55,24 @@ function home() {
     const list = neighborhoods.filter((n) => n.sector === key);
     const r = regionOf(key);
     const heading = r ? `<a href="/areas/${r.slug}/" class="transition-colors hover:text-accent-600">نقل عفش ${label}</a>` : label;
-    return `<div class="rounded-2xl border border-slate-200/90 bg-white p-6 shadow-sm transition-shadow hover:shadow-md"><h3 class="mb-4 flex items-center gap-2.5 text-lg font-extrabold text-brand-900"><span class="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-brand-50 text-brand-700">${icon('pin', 'h-4 w-4')}</span>${heading}</h3><ul class="flex flex-wrap gap-2.5">${list
-      .map((n) => `<li><a href="/areas/${n.slug}/" class="inline-block rounded-full border border-slate-200 bg-slate-50/80 px-4 py-1.5 text-sm font-bold text-brand-700 transition-all duration-150 hover:-translate-y-0.5 hover:border-accent-400 hover:bg-amber-50 hover:text-brand-900 hover:shadow-sm">حي ${n.name}</a></li>`).join('')}</ul></div>`;
+    return `<div class="overflow-hidden rounded-2xl border border-slate-200/90 bg-white shadow-sm transition-shadow hover:shadow-md">
+      <div class="flex items-center justify-between border-b border-slate-200/70 bg-slate-50/80 px-6 py-4">
+        <h3 class="flex items-center gap-2.5 text-lg font-extrabold text-brand-900"><span class="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-brand-100/80 text-brand-700">${icon('pin', 'h-4 w-4')}</span>${heading}</h3>
+      </div>
+      <ul class="flex flex-wrap gap-2.5 p-6">${list
+      .map((n) => `<li><a href="/areas/${n.slug}/" class="inline-block rounded-full border border-slate-200 bg-slate-50/80 px-4 py-1.5 text-sm font-bold text-brand-700 transition-all duration-150 hover:-translate-y-0.5 hover:border-accent-400 hover:bg-amber-50 hover:text-brand-900 hover:shadow-sm">حي ${n.name}</a></li>`).join('')}</ul>
+    </div>`;
   }).join('');
 
   const body = `
 <section class="relative overflow-hidden border-b border-accent-400/20 bg-gradient-to-bl from-brand-950 via-brand-900 to-brand-800 text-white">
-  <div class="bg-pattern pointer-events-none absolute inset-0 opacity-[.06]" aria-hidden="true"></div>
+  <div class="bg-arch-grid pointer-events-none absolute inset-0" aria-hidden="true"></div>
   <div class="pointer-events-none absolute -top-24 start-1/4 h-80 w-80 rounded-full bg-accent-400/15 blur-3xl" aria-hidden="true"></div>
   <div class="pointer-events-none absolute -bottom-24 end-1/4 h-72 w-72 rounded-full bg-brand-600/25 blur-3xl" aria-hidden="true"></div>
   <div class="container relative grid items-center gap-10 py-14 md:py-20 lg:grid-cols-[1.15fr_.85fr] lg:gap-12">
     <div>
-      <p class="eyebrow-dark">${esc(B.name)}</p>
-      <h1 class="mt-4 text-3xl !text-white md:text-5xl md:leading-[1.22]">${esc(h.h1)}</h1>
+      <p class="eyebrow-dark"><span class="h-1.5 w-1.5 rounded-full bg-accent-400" aria-hidden="true"></span>${esc(B.name)}</p>
+      <h1 class="mt-4 text-2xl !text-white md:text-4xl md:leading-[1.25]">${esc(h.h1)}</h1>
       <p class="mt-5 max-w-2xl text-lg leading-8 text-brand-100/95">${h.lead}</p>
       <div class="mt-8 flex flex-wrap gap-3.5">
         <a href="${C.waHref()}" class="btn-primary" rel="noopener" data-track="cta">${icon('whatsapp', 'h-5 w-5')}اطلب تسعيرة عبر واتساب</a>
@@ -75,14 +80,16 @@ function home() {
       </div>
       <ul class="mt-9 grid gap-3 text-sm font-semibold text-brand-50 sm:grid-cols-2">${h.heroPoints.map((p) => `<li class="flex items-center gap-2.5 rounded-xl bg-white/[0.07] px-3.5 py-2.5 ring-1 ring-white/10 backdrop-blur-sm">${icon('check', 'h-5 w-5 shrink-0 text-accent-400')}<span>${p}</span></li>`).join('')}</ul>
     </div>
-    <div class="mx-auto w-full max-w-md rounded-3xl bg-gradient-to-br from-white/10 to-white/[0.03] p-4 shadow-2xl ring-1 ring-white/20 backdrop-blur-sm lg:max-w-none">
-      <img src="/assets/images/hero/moving-truck-illustration.svg" alt="رسم توضيحي لشاحنة نقل عفش محمّلة بكراتين وأثاث مغلّف" width="560" height="420" fetchpriority="high" decoding="async" class="h-auto w-full rounded-2xl">
+    <div class="relative mx-auto w-full max-w-md lg:max-w-none">
+      <div class="rounded-3xl bg-gradient-to-br from-white/10 to-white/[0.03] p-4 shadow-2xl ring-1 ring-white/20 backdrop-blur-sm">
+        <img src="/assets/images/hero/moving-truck-illustration.svg" alt="رسم توضيحي لشاحنة نقل عفش محمّلة بكراتين وأثاث مغلّف" width="560" height="420" fetchpriority="high" decoding="async" class="h-auto w-full rounded-2xl">
+      </div>
     </div>
   </div>
 </section>
 
 <section class="section"><div class="container">
-  <div class="rounded-3xl border border-brand-100/90 bg-gradient-to-bl from-brand-50/60 via-white to-amber-50/40 p-7 shadow-sm md:p-10">
+  <div class="rounded-3xl border border-brand-100/90 bg-gradient-to-bl from-brand-50/60 via-white to-amber-50/40 p-7 shadow-sm md:p-10" data-reveal>
     <div class="max-w-4xl border-s-4 border-accent-400 ps-6"><h2 class="text-2xl md:text-4xl">${esc(h.introTitle)}</h2><div class="mt-3 text-lg leading-8 text-slate-700">${h.intro}</div></div>
   </div>
 </div></section>
@@ -97,25 +104,25 @@ function home() {
 
 <section class="section" aria-labelledby="why-title"><div class="container">
   <h2 id="why-title" class="text-2xl md:text-4xl">${esc(h.whyTitle)}</h2>
-  <ul class="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">${h.why.map((w) => `<li class="card"><span class="mb-4 inline-flex h-12 w-12 items-center justify-center rounded-xl bg-gradient-to-br from-amber-50 to-amber-100/80 text-accent-600 ring-1 ring-amber-200/80">${icon(w.icon)}</span><h3 class="text-lg font-extrabold text-brand-900">${esc(w.t)}</h3><p class="mt-2 leading-7 text-slate-600">${w.d}</p></li>`).join('')}</ul>
+  <ul class="mt-10 grid gap-px overflow-hidden rounded-3xl border border-slate-200/90 bg-slate-200/90 shadow-sm md:grid-cols-2 lg:grid-cols-3" data-reveal>${h.why.map((w) => `<li class="group bg-white p-7 transition-colors duration-200 hover:bg-brand-50/35 md:p-8"><span class="mb-5 inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-amber-50 to-amber-100/90 text-accent-600 ring-1 ring-amber-200/80 transition-transform duration-200 group-hover:scale-105">${icon(w.icon)}</span><h3 class="text-lg font-extrabold text-brand-900">${esc(w.t)}</h3><p class="mt-2.5 leading-7 text-slate-600">${w.d}</p></li>`).join('')}</ul>
 </div></section>
 
 <section class="section bg-brand-50/60 border-y border-brand-100/80" aria-labelledby="process-title"><div class="container">
   <h2 id="process-title" class="text-2xl md:text-4xl">كيف يتم نقل العفش معنا؟</h2>
-  <div class="relative mt-10">
-    <div class="pointer-events-none absolute inset-x-12 top-11 hidden h-0.5 bg-gradient-to-l from-brand-200 via-accent-400/60 to-brand-200 lg:block" aria-hidden="true"></div>
-    <ol class="relative grid gap-5 sm:grid-cols-2 lg:grid-cols-5">${h.process.map((p, i) => `<li class="relative rounded-2xl border border-brand-100 bg-white p-6 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-brand-200 hover:shadow-md"><span class="mb-4 flex h-11 w-11 items-center justify-center rounded-full bg-brand-900 text-base font-extrabold text-accent-400 shadow-sm ring-4 ring-brand-50">${i + 1}</span><h3 class="text-base font-extrabold text-brand-900">${esc(p.t)}</h3><p class="mt-2 text-sm leading-7 text-slate-600">${p.d}</p></li>`).join('')}</ol>
+  <div class="relative mt-10" data-reveal>
+    <div class="pointer-events-none absolute inset-x-12 top-6 hidden h-0.5 bg-gradient-to-l from-brand-200 via-accent-400/70 to-brand-200 lg:block" aria-hidden="true"></div>
+    <ol class="relative grid gap-6 border-s-2 border-brand-200 ps-6 sm:grid-cols-2 lg:grid-cols-5 lg:gap-5 lg:border-s-0 lg:ps-0">${h.process.map((p, i) => `<li class="relative rounded-2xl border border-brand-100 bg-white p-6 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-brand-300/70 hover:shadow-md"><span class="mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-brand-900 text-base font-extrabold text-accent-400 shadow-sm ring-4 ring-brand-50">0${i + 1}</span><h3 class="text-base font-extrabold text-brand-900">${esc(p.t)}</h3><p class="mt-2 text-sm leading-7 text-slate-600">${p.d}</p></li>`).join('')}</ol>
   </div>
 </div></section>
 
-<section class="section"><div class="container grid gap-8 md:grid-cols-2">
-  ${h.highlights.map((x) => `<div class="card border-s-4 border-s-accent-400 p-7"><h2 class="text-xl md:text-2xl">${esc(x.t)}</h2><p class="mt-3 leading-8 text-slate-700">${x.d}</p></div>`).join('')}
+<section class="section"><div class="container grid gap-8 md:grid-cols-2" data-reveal>
+  ${h.highlights.map((x, idx) => `<div class="rounded-2xl border border-slate-200/90 border-t-4 ${idx === 0 ? 'border-t-brand-800' : 'border-t-accent-500'} bg-white p-7 shadow-sm transition-shadow hover:shadow-md md:p-8"><h2 class="text-xl md:text-2xl">${esc(x.t)}</h2><p class="mt-3 leading-8 text-slate-700">${x.d}</p></div>`).join('')}
 </div></section>
 
 <section class="section bg-section-warm border-y border-slate-200/70" aria-labelledby="areas-title"><div class="container">
   <h2 id="areas-title" class="text-2xl md:text-4xl">نقل العفش بين أحياء الرياض</h2>
   <p class="mt-3 max-w-3xl text-lg leading-8 text-slate-600">${h.areasText}</p>
-  <div class="mt-10 grid gap-6 md:grid-cols-2">${sectorBlocks}</div>
+  <div class="mt-10 grid gap-6 md:grid-cols-2" data-reveal>${sectorBlocks}</div>
   <p class="mt-8 text-slate-700">ونخدم كذلك أحياء <a href="/areas/west-riyadh/" class="font-bold text-brand-700 underline decoration-accent-400 decoration-2 underline-offset-4 hover:text-brand-900">غرب الرياض</a> مثل ظهرة لبن والسويدي والعريجاء.</p>
   <a href="/areas/" class="btn-ghost mt-8">${icon('pin', 'h-5 w-5')}دليل أحياء الرياض</a>
 </div></section>
@@ -123,7 +130,7 @@ function home() {
 <section class="section" aria-labelledby="intercity-title"><div class="container">
   <h2 id="intercity-title" class="text-2xl md:text-4xl">نقل العفش من الرياض إلى مدن المملكة</h2>
   <p class="mt-3 max-w-3xl text-lg leading-8 text-slate-600">${h.intercityText}</p>
-  <ul class="mt-8 flex flex-wrap gap-3">${routes.map((r) => `<li><a href="/cities/${r.slug}/" class="inline-flex items-center gap-2.5 rounded-xl border border-slate-200/90 bg-white px-4 py-3 font-bold text-brand-700 shadow-sm transition-all duration-150 hover:-translate-y-0.5 hover:border-accent-400 hover:bg-amber-50/70 hover:text-brand-900 hover:shadow-md">${icon('route', 'h-5 w-5 text-accent-600')}<span>الرياض ← ${r.city}</span></a></li>`).join('')}</ul>
+  <ul class="mt-8 flex flex-wrap gap-3" data-reveal>${routes.map((r) => `<li><a href="/cities/${r.slug}/" class="inline-flex items-center gap-2.5 rounded-xl border border-slate-200/90 bg-white px-4 py-3 font-bold text-brand-800 shadow-sm transition-all duration-150 hover:-translate-y-0.5 hover:border-accent-400 hover:bg-amber-50/70 hover:text-brand-950 hover:shadow-md">${icon('route', 'h-5 w-5 text-accent-600')}<span>الرياض ← ${r.city}</span></a></li>`).join('')}</ul>
 </div></section>
 
 <!-- Testimonials: intentionally omitted until genuine, verifiable customer reviews exist (see docs/missing-business-info.md). -->

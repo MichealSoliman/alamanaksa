@@ -5,7 +5,11 @@ module.exports = {
     './*.html',
     './{about,contact,faq,privacy-policy,terms-and-conditions,services,areas,cities,blog}/**/*.html', './src/assets/js/**/*.js', './src/templates/**/*.js'],
   theme: {
-    container: { center: true, padding: { DEFAULT: '1rem', lg: '2rem' } },
+    container: {
+      center: true,
+      padding: { DEFAULT: '1.25rem', sm: '1.75rem', lg: '3rem', xl: '4rem' },
+      screens: { sm: '640px', md: '768px', lg: '1024px', xl: '1240px', '2xl': '1280px' },
+    },
     extend: {
       colors: {
         brand: { // burgundy — primary brand colour
