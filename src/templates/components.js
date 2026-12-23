@@ -175,7 +175,25 @@ function breadcrumbs(items) {
 }
 
 /** Page hero with the single H1 of the page. */
-function hero({ h1, lead, crumbs, eyebrow, ctaText = 'اطلب تسعيرة مجانية', waText }) {
+/** Confirmed company facts appended to most «الخلاصة» boxes (seo/facts.md only). */
+const SUMMARY_FACTS = () => [
+  'تبدأ الأسعار من 200 ريال حسب الكمية، ويتحدد السعر النهائي في معاينة مجانية.',
+  'نعمل 24 ساعة، وعلى العفش ضمان كامل.',
+  `للتسعيرة: اتصال أو واتساب على <a class="font-bold text-brand-700 underline" href="${phoneHref}" dir="ltr">${esc(phoneLabel)}</a>.`,
+];
+
+/** «الخلاصة» box right under the hero: page-specific lines, then (optionally) the shared facts. */
+function summaryBox(summary) {
+  if (!summary || !summary.lines || !summary.lines.length) return '';
+  const li = (x) => `<li class="flex items-start gap-2.5">${icon('check', 'mt-1 h-5 w-5 shrink-0 text-accent-600')}<span>${x}</span></li>`;
+  const facts = summary.facts === false ? '' : `<!--shared-->${SUMMARY_FACTS().map(li).join('')}<!--/shared-->`;
+  return `<div class="container pt-10 md:pt-12"><aside class="summary-box rounded-2xl border border-accent-400/40 border-s-4 border-s-accent-400 bg-amber-50/50 p-5 shadow-sm md:p-6" aria-label="الخلاصة">
+  <p class="text-lg font-extrabold text-brand-900">الخلاصة</p>
+  <ul class="mt-3 space-y-2 leading-7 text-slate-700">${summary.lines.map(li).join('')}${facts}</ul>
+</aside></div>`;
+}
+
+function hero({ h1, lead, crumbs, eyebrow, ctaText = 'اطلب تسعيرة مجانية', waText, summary }) {
   return `<section class="relative overflow-hidden border-b border-accent-400/20 bg-gradient-to-bl from-brand-950 via-brand-900 to-brand-800 text-white">
   <div class="bg-arch-grid pointer-events-none absolute inset-0" aria-hidden="true"></div>
   <div class="pointer-events-none absolute -top-24 start-1/3 h-72 w-72 rounded-full bg-accent-400/15 blur-3xl" aria-hidden="true"></div>
@@ -190,7 +208,7 @@ function hero({ h1, lead, crumbs, eyebrow, ctaText = 'اطلب تسعيرة مج
       <a href="${phoneHref}" class="btn-outline" data-track="phone">${icon('phone', 'h-5 w-5')}اتصل الآن</a>
     </div>
   </div>
-</section>`;
+</section>${summaryBox(summary)}`;
 }
 
 function faqBlock(faqs, heading = 'أسئلة شائعة') {
@@ -265,7 +283,12 @@ function businessNode() {
     url: `${SITE}/`,
     logo: `${SITE}/assets/images/logo/logo-512.png`,
     image: `${SITE}/assets/images/general/og-default.png`,
-    areaServed: { '@type': 'City', name: 'الرياض', containedInPlace: { '@type': 'Country', name: 'المملكة العربية السعودية' } },
+    description: 'شركة نقل عفش بالرياض: نقل وتغليف وفك وتركيب وتخزين الأثاث داخل الرياض ومنها إلى جميع مدن المملكة. تبدأ الأسعار من 200 ريال والسعر النهائي بعد معاينة مجانية، وعلى العفش ضمان كامل، والعمل 24 ساعة.',
+    areaServed: [
+      { '@type': 'City', name: 'الرياض', containedInPlace: { '@type': 'Country', name: 'المملكة العربية السعودية' } },
+      { '@type': 'Country', name: 'المملكة العربية السعودية' },
+    ],
+    knowsAbout: ['نقل العفش', 'تغليف الأثاث', 'فك وتركيب الأثاث', 'فك وتركيب المطابخ', 'تخزين الأثاث', 'نقل العفش بين المدن'],
   };
   if (isReal(B.phone)) node.telephone = B.phone;
   if (isReal(B.email)) node.email = B.email;
@@ -280,7 +303,8 @@ function businessNode() {
     ],
   };
   if (B.sameAs && B.sameAs.length) node.sameAs = B.sameAs;
-  if (isReal(B.phone)) node.contactPoint = { '@type': 'ContactPoint', telephone: B.phone, contactType: 'customer service', areaServed: 'SA', availableLanguage: ['ar'] };
+  if (isReal(B.phone)) node.contactPoint = { '@type': 'ContactPoint', telephone: B.phone, contactType: 'customer service', areaServed: 'SA', availableLanguage: ['ar'],
+    hoursAvailable: { '@type': 'OpeningHoursSpecification', dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'], opens: '00:00', closes: '23:59' } };
   return node;
 }
 
@@ -314,6 +338,6 @@ function serviceNode(path, name, description, serviceType) {
 
 module.exports = {
   SITE, B, config, esc, isReal, abs, icon, waHref, phoneHref, phoneLabel,
-  header, footer, breadcrumbs, hero, faqBlock, ctaBlock, cardGrid, relatedBlock, contentBody, figure,
+  header, footer, breadcrumbs, hero, summaryBox, faqBlock, ctaBlock, cardGrid, relatedBlock, contentBody, figure,
   businessNode, websiteNode, breadcrumbNode, faqNode, serviceNode,
 };

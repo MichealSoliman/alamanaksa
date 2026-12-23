@@ -11,7 +11,7 @@ DirectoryIndex index.html
   RewriteEngine On
   RewriteRule ^(src|scripts|node_modules|seo|docs|reports|dist)(/|$) - [F,L]
 </IfModule>
-<FilesMatch "^(package(-lock)?\.json|site\.config\.js|tailwind\.config\.js|postcss\.config\.js|README\.md|PROJECT-STATUS\.md|\.gitignore)$">
+<FilesMatch "^(package(-lock)?\.json|site\.config\.js|tailwind\.config\.js|postcss\.config\.js|README\.md|PROJECT-STATUS\.md|\.gitignore|\.indexnow-key)$">
   Require all denied
 </FilesMatch>
 DirectorySlash On

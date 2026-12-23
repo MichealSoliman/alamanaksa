@@ -31,7 +31,7 @@ module.exports = {
     address: null, // e.g. { street: '...', district: '...', city: 'الرياض', postalCode: '...', country: 'SA' }
 
     // Commercial Registration number — shown in the footer only when provided.
-    commercialRegistration: 'TODO_CR_NUMBER',
+    commercialRegistration: null, // none (owner, 2026-12-23) — line hidden; the site does not rely on it
 
     // Real working hours, e.g. 'يوميًا من 8 صباحًا حتى 10 مساءً'. null = hidden.
     hours: 'نعمل 24 ساعة على مدار اليوم', // owner, 2026-12-20

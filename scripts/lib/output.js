@@ -22,7 +22,7 @@ const GENERATED_FILES = [
   // legacy split sitemaps — no longer generated, listed only so the build deletes old copies
   'sitemap-index.xml',
   'sitemap-pages.xml', 'sitemap-services.xml', 'sitemap-neighborhoods.xml', 'sitemap-intercity.xml', 'sitemap-blog.xml',
-  'humans.txt', 'security.txt', 'ads.txt', 'site.webmanifest', 'browserconfig.xml', 'favicon.ico', 'favicon.svg',
+  'humans.txt', 'llms.txt', 'security.txt', 'ads.txt', 'site.webmanifest', 'browserconfig.xml', 'favicon.ico', 'favicon.svg',
 ];
 
 // Page-section folders that contain HTML (everything in GENERATED_DIRS except assets/.well-known).

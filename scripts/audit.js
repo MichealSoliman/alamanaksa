@@ -153,6 +153,7 @@ for (const extra of fs.readdirSync(DIST).filter((f) => /^sitemap.+.xml$/.test(f)
 }
 
 /* ------------------------------------------------------------ 13 structured data */
+const faqQuestions = new Map(); // question text -> pages (duplicate-question check)
 for (const p of pages) {
   if (isError(p)) continue;
   if (!p.ld.length) { err('missing-structured-data', p.urlPath, 'No JSON-LD'); continue; }
@@ -174,8 +175,21 @@ for (const p of pages) {
   }
   // FAQ markup must match visible FAQ content
   const faqNode = graph.find((n) => n['@type'] === 'FAQPage');
-  if (faqNode) for (const q of faqNode.mainEntity) if (!text(p.html).includes(q.name)) err('faq-mismatch', p.urlPath, `FAQ schema question not visible on page: ${q.name}`);
+  if (faqNode) {
+    const squash = (s) => decode(String(s)).replace(/\s+/g, '');
+    const visible = squash(text(p.html));
+    for (const q of faqNode.mainEntity) {
+      if (!text(p.html).includes(q.name)) err('faq-mismatch', p.urlPath, `FAQ schema question not visible on page: ${q.name}`);
+      const ans = q.acceptedAnswer && q.acceptedAnswer.text || '';
+      if (!visible.includes(squash(ans))) err('faq-mismatch', p.urlPath, `FAQ schema answer not visible on page: ${q.name}`);
+      const words = ans.trim().split(/\s+/).length;
+      if (words > 40) warn('faq-answer-long', p.urlPath, `FAQ answer has ${words} words (keep ≤ 40 for a short, quotable answer): ${q.name}`);
+      if (!faqQuestions.has(q.name)) faqQuestions.set(q.name, []);
+      faqQuestions.get(q.name).push(p.urlPath);
+    }
+  }
 }
+for (const [q, list] of faqQuestions) if (list.length > 1) warn('faq-duplicate-question', list.join(', '), `Same FAQ question on ${list.length} pages: ${q}`);
 
 /* ------------------------------------------------------------ 14 noindex */
 for (const p of pages) {

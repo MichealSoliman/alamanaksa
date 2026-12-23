@@ -153,6 +153,52 @@ Standards: HTML5, CSS3, schema.org JSON-LD
 Components: Tailwind CSS (build-time), vanilla JavaScript
 `);
 
+/* llms.txt (llmstxt.org proposal): a plain map of the site for AI assistants.
+   Facts come only from site.config.js and the confirmed price line (seo/facts.md). */
+{
+  const B = config.business;
+  const clean = (t) => String(t || '').split(' | ')[0].trim();
+  const line = (p) => `- [${clean(p.title)}](${SITE}${p.path}): ${p.description}`;
+  const byGroup = (g) => indexable.filter((p) => p.group === g);
+  const sections = [
+    ['الصفحات الأساسية', byGroup('pages')],
+    ['الخدمات', byGroup('services')],
+    ['أحياء وجهات الرياض', byGroup('neighborhoods')],
+    ['النقل من الرياض إلى المدن', byGroup('intercity')],
+    ['المدونة', byGroup('blog')],
+  ];
+  const facts = [
+    `الهاتف وواتساب: ${B.phone.replace('+966', '0')}`,
+    C.isReal(B.hours) ? `ساعات العمل: ${B.hours}` : null,
+    'الأسعار: تبدأ من 200 ريال حسب الكمية، والسعر النهائي يتحدد في المعاينة، والمعاينة مجانية',
+    'الضمان: ضمان كامل على العفش',
+    'نطاق الخدمة: داخل الرياض بكل جهاتها، ومن الرياض إلى جميع مدن المملكة',
+    'السيارات: دينا ودباب',
+    B.hasOwnStorage ? 'التخزين: مستودع خاص بالشركة' : null,
+    'لا نستخدم ونش؛ الرفع والتنزيل بدون مصعد يتم يدويًا على الدرج',
+  ].filter(Boolean);
+  write('llms.txt', `# ${B.name}
+
+> شركة نقل عفش بالرياض: نقل أثاث البيوت والشقق والفلل والمكاتب داخل الرياض ومنها إلى مدن المملكة، مع التغليف والفك والتركيب والتخزين.
+
+## بيانات الشركة
+${facts.map((f) => `- ${f}`).join('\n')}
+- الموقع: ${SITE}/
+
+${sections.filter(([, l]) => l.length).map(([h, l]) => `## ${h}\n${l.map(line).join('\n')}`).join('\n\n')}
+`);
+}
+
+/* IndexNow key file: <key>.txt at the root, content = key. The key lives in .indexnow-key
+   (project root, not a public file); scripts/indexnow.js submits changed URLs with it. */
+for (const f of fs.readdirSync(ROOT)) if (/^[a-f0-9]{32}\.txt$/.test(f)) fs.rmSync(path.join(ROOT, f));
+{
+  const keyFile = path.join(ROOT, '.indexnow-key');
+  if (!fs.existsSync(keyFile)) fs.writeFileSync(keyFile, require('crypto').randomBytes(16).toString('hex'));
+  const key = fs.readFileSync(keyFile, 'utf8').trim();
+  write(`${key}.txt`, key);
+}
+
 write('ads.txt', `# This site does not sell advertising inventory. No authorized sellers are listed.
 # If you later join an ad network, add its record lines here, e.g.:
 # google.com, pub-0000000000000000, DIRECT, f08c47fec0942fa0
@@ -186,7 +232,7 @@ DirectoryIndex index.html
   RewriteEngine On
   RewriteRule ^(${OUT.PRIVATE_DIRS.join('|')})(/|$) - [F,L]
 </IfModule>
-<FilesMatch "^(package(-lock)?\\.json|site\\.config\\.js|tailwind\\.config\\.js|postcss\\.config\\.js|README\\.md|PROJECT-STATUS\\.md|\\.gitignore)$">
+<FilesMatch "^(package(-lock)?\\.json|site\\.config\\.js|tailwind\\.config\\.js|postcss\\.config\\.js|README\\.md|PROJECT-STATUS\\.md|\\.gitignore|\\.indexnow-key)$">
   Require all denied
 </FilesMatch>
 DirectorySlash On

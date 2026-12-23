@@ -9,6 +9,7 @@ const routes = require('../content/routes.js');
 const posts = require('../content/posts.js');
 const core = require('../content/core.js');
 const landing = require('../content/landing.js');
+const SUMMARIES = require('../content/summaries.js');
 
 const { esc, icon, B, abs, SITE, isReal } = C;
 const { SECTORS } = neighborhoods;
@@ -87,6 +88,10 @@ function home() {
     </div>
   </div>
 </section>
+${C.summaryBox({ lines: [
+    'نقل أثاث البيوت والشقق والفلل والمكاتب داخل الرياض ومنها إلى جميع مدن المملكة.',
+    'تغليف وفك وتركيب، وتخزين في مستودع خاص بالشركة، ودينا ودباب للقطع القليلة. لا نستخدم ونشًا.',
+  ] })}
 
 <section class="section"><div class="container">
   <div class="rounded-3xl border border-brand-100/90 bg-gradient-to-bl from-brand-50/60 via-white to-amber-50/40 p-7 shadow-sm md:p-10" data-reveal>
@@ -153,7 +158,7 @@ ${C.ctaBlock()}`;
 function servicesIndex() {
   const p = core.servicesIndex;
   const crumbs = [HOME, SERVICES];
-  const body = `${C.hero({ h1: p.h1, lead: p.lead, crumbs })}
+  const body = `${C.hero({ h1: p.h1, lead: p.lead, crumbs, summary: { lines: [`${services.length} خدمة، من التغليف والفك حتى النقل والتركيب والتخزين، ويمكن الجمع بين أكثر من خدمة في نقل واحد.`] } })}
 <section class="section"><div class="container">
   ${C.cardGrid(services.map((s) => ({ href: `/services/${s.slug}/`, title: s.name, text: s.card, icon: s.icon })))}
   <div class="mt-12 rounded-2xl border border-slate-200 bg-slate-50 p-8">
@@ -176,7 +181,7 @@ function servicePage(s) {
   const rel = s.related;
   const main = `${C.contentBody(s.sections)}`;
   const aside = sidebar('خدمات مكمّلة', rel.services.map((x) => { const t = must(svc(x), x); return { href: `/services/${t.slug}/`, text: t.name }; }));
-  const body = `${C.hero({ h1: s.h1, lead: s.lead, crumbs, eyebrow: 'خدمة', waText: `السلام عليكم، أرغب في الاستفسار عن خدمة ${s.name}.` })}
+  const body = `${C.hero({ h1: s.h1, lead: s.lead, crumbs, eyebrow: 'خدمة', waText: `السلام عليكم، أرغب في الاستفسار عن خدمة ${s.name}.`, summary: { lines: [`<strong>${esc(s.name)}:</strong> ${s.card}`] } })}
 ${twoCol(main, aside)}
 ${C.faqBlock(s.faqs, `أسئلة شائعة عن ${s.name}`)}
 ${C.relatedBlock([
@@ -200,7 +205,7 @@ function neighborhoodsIndex() {
     return `<section aria-labelledby="sec-${key}" class="mt-12 first:mt-0"><h2 id="sec-${key}" class="mb-6 text-2xl">أحياء ${label}</h2>${C.cardGrid(list.map((n) => ({ href: `/areas/${n.slug}/`, title: `نقل عفش حي ${n.name}`, text: n.lead.split('.')[0] + '.', icon: 'pin' })))}</section>`;
   }).join('');
   const regionGrid = `<section aria-labelledby="sec-regions" class="mb-14"><h2 id="sec-regions" class="mb-6 text-2xl">نقل العفش حسب جهات الرياض</h2>${C.cardGrid(regions.map((r) => ({ href: `/areas/${r.slug}/`, title: `نقل عفش ${r.name}`, text: r.lead.split('.')[0] + '.', icon: 'route' })), 'sm:grid-cols-2 lg:grid-cols-4')}</section>`;
-  const body = `${C.hero({ h1: p.h1, lead: p.lead, crumbs })}
+  const body = `${C.hero({ h1: p.h1, lead: p.lead, crumbs, summary: { lines: [`نخدم أحياء الرياض في ${regions.length} جهات، و${neighborhoods.length} حيًا لكل منها صفحة توضح طبيعة النقل فيه.`] } })}
 <div class="section"><div class="container">${regionGrid}${groups}
   <div class="prose-ar mt-14">${p.body}</div>
 </div></div>
@@ -222,7 +227,7 @@ ${C.cardGrid(n.services.map((x) => { const s = must(svc(x), x); return { href: `
     ...(region ? [{ href: `/areas/${region.slug}/`, text: `نقل عفش ${region.name}` }] : []),
     ...nearby.map((x) => ({ href: `/areas/${x.slug}/`, text: `نقل عفش حي ${x.name}` })),
   ]);
-  const body = `${C.hero({ h1: n.h1, lead: n.lead, crumbs, eyebrow: SECTORS[n.sector], waText: `السلام عليكم، أرغب في تسعيرة نقل عفش من/إلى حي ${n.name}.` })}
+  const body = `${C.hero({ h1: n.h1, lead: n.lead, crumbs, eyebrow: SECTORS[n.sector], waText: `السلام عليكم، أرغب في تسعيرة نقل عفش من/إلى حي ${n.name}.`, summary: { lines: [`نقل عفش حي ${esc(n.name)} في ${SECTORS[n.sector]}، والخدمات المتاحة لسكان الحي: ${n.services.slice(0, 4).map((x) => must(svc(x), x).name).join('، ')}.`] } })}
 ${twoCol(main, aside)}
 ${C.faqBlock(n.faqs, `أسئلة عن نقل العفش في حي ${n.name}`)}
 ${C.relatedBlock([
@@ -256,7 +261,7 @@ ${C.cardGrid(districts.map((n) => ({ href: `/areas/${n.slug}/`, title: `نقل �
 <h2 class="mb-6 mt-12 text-2xl md:text-[1.75rem]">خدمات مطلوبة في ${esc(r.name)}</h2>
 ${C.cardGrid(r.services.map((x) => { const s = must(svc(x), x); return { href: `/services/${s.slug}/`, title: s.name, text: s.card, icon: s.icon }; }), 'sm:grid-cols-2')}`;
   const aside = sidebar('جهات أخرى في الرياض', regions.filter((x) => x.slug !== r.slug).map((x) => ({ href: `/areas/${x.slug}/`, text: `نقل عفش ${x.name}` })));
-  const body = `${C.hero({ h1: r.h1, lead: r.lead, crumbs, eyebrow: 'جهات الرياض', waText: `السلام عليكم، أرغب في تسعيرة نقل عفش في ${r.name}.` })}
+  const body = `${C.hero({ h1: r.h1, lead: r.lead, crumbs, eyebrow: 'جهات الرياض', waText: `السلام عليكم، أرغب في تسعيرة نقل عفش في ${r.name}.`, summary: { lines: [`نقل عفش ${esc(r.name)}: نخدم أحياء منها ${(districts.length ? districts.map((n) => n.name) : (r.examples || [])).slice(0, 4).map(esc).join('، ')}، وغيرها.`] } })}
 ${twoCol(main, aside)}
 ${C.faqBlock(r.faqs, `أسئلة عن نقل العفش في ${r.name}`)}
 ${C.relatedBlock([
@@ -278,7 +283,7 @@ ${C.ctaBlock(`نقل عفشك في ${r.name}`, undefined, `السلام عليك
 function intercityHub() {
   const p = core.intercityHub;
   const crumbs = [HOME, INTER];
-  const body = `${C.hero({ h1: p.h1, lead: p.lead, crumbs, waText: 'السلام عليكم، أرغب في تسعيرة نقل عفش من الرياض إلى مدينة أخرى.' })}
+  const body = `${C.hero({ h1: p.h1, lead: p.lead, crumbs, waText: 'السلام عليكم، أرغب في تسعيرة نقل عفش من الرياض إلى مدينة أخرى.', summary: { lines: [`ننقل العفش من الرياض إلى جميع مدن المملكة، ولـ ${routes.length} وجهات صفحات مفصلة.`, 'النقل الطويل يحتاج تغليفًا أحكم، وموعد التسليم يُنسق معك كتابيًا.'] } })}
 <section class="section"><div class="container">
   <h2 class="mb-8 text-2xl md:text-3xl">اختر وجهتك</h2>
   ${C.cardGrid(routes.map((r) => ({ href: `/cities/${r.slug}/`, title: `من الرياض إلى ${r.city}`, text: r.lead.split('.')[0] + '.', icon: 'route' })))}
@@ -302,7 +307,7 @@ function routePage(r) {
 </div>`;
   const others = routes.filter((x) => x.slug !== r.slug);
   const aside = sidebar('وجهات أخرى', others.map((x) => ({ href: `/cities/${x.slug}/`, text: `من الرياض إلى ${x.city}` })));
-  const body = `${C.hero({ h1: r.h1, lead: r.lead, crumbs, eyebrow: 'النقل بين المدن', waText: `السلام عليكم، أرغب في تسعيرة نقل عفش من الرياض إلى ${r.city}.` })}
+  const body = `${C.hero({ h1: r.h1, lead: r.lead, crumbs, eyebrow: 'النقل بين المدن', waText: `السلام عليكم، أرغب في تسعيرة نقل عفش من الرياض إلى ${r.city}.`, summary: { lines: [`نقل عفش من الرياض إلى ${esc(r.city)} بتغليف أحكم للمسافة الطويلة. ومن أهم ما نتفق عليه معك قبل التحميل: ${esc(r.prep[0])}.`] } })}
 ${twoCol(C.contentBody(r.sections) + confirm, aside)}
 ${C.faqBlock(r.faqs, `أسئلة عن نقل العفش إلى ${r.city}`)}
 ${C.relatedBlock([
@@ -325,7 +330,7 @@ function blogIndex() {
   const p = core.blogIndex;
   const crumbs = [HOME, BLOG];
   const used = Object.keys(CATEGORIES).filter((k) => posts.some((x) => x.category === k));
-  const body = `${C.hero({ h1: p.h1, lead: p.lead, crumbs })}
+  const body = `${C.hero({ h1: p.h1, lead: p.lead, crumbs, summary: { facts: false, lines: [`${posts.length} دليلًا عمليًا عن التغليف والفك والتركيب والتخزين وتكلفة النقل والنقل بين المدن.`] } })}
 <div class="section"><div class="container">${used.map((k) => `<section class="mt-12 first:mt-0" aria-labelledby="cat-${k}"><h2 id="cat-${k}" class="mb-6 text-2xl">${CATEGORIES[k]}</h2>${C.cardGrid(posts.filter((x) => x.category === k).map((x) => ({ href: `/blog/${x.slug}/`, title: x.h1, text: x.description, icon: 'article', more: 'اقرأ المقال' })))}</section>`).join('')}${p.body ? `<div class="prose-ar mt-14">${p.body}</div>` : ''}</div></div>
 ${C.ctaBlock()}`;
   return {
@@ -340,7 +345,7 @@ function postPage(p) {
   const published = p.published || C.config.contentDate;
   const updated = p.updated || published;
   const meta = `<!--shared--><p class="mb-8 flex flex-wrap items-center gap-x-5 gap-y-2 rounded-xl border border-slate-200/80 bg-slate-50/80 px-4 py-3 text-sm text-slate-600"><span>التصنيف: <strong class="text-brand-800">${CATEGORIES[p.category]}</strong></span><span class="text-slate-300" aria-hidden="true">|</span><span>نُشر: <time datetime="${published}">${fmtDate(published)}</time></span>${updated !== published ? `<span class="text-slate-300" aria-hidden="true">|</span><span>آخر تحديث: <time datetime="${updated}">${fmtDate(updated)}</time></span>` : ''}<span class="text-slate-300" aria-hidden="true">|</span><span>بواسطة: ${esc(B.name)}</span></p><!--/shared-->`;
-  const body = `${C.hero({ h1: p.h1, lead: p.lead, crumbs, eyebrow: CATEGORIES[p.category], ctaText: 'استشرنا في نقلك' })}
+  const body = `${C.hero({ h1: p.h1, lead: p.lead, crumbs, eyebrow: CATEGORIES[p.category], ctaText: 'استشرنا في نقلك', summary: { facts: false, lines: must(SUMMARIES.posts[p.slug], `summary for post ${p.slug}`) } })}
 <article class="section"><div class="container max-w-4xl">${meta}${C.contentBody(p.sections, { toc: p.sections.length >= 4 })}</div></article>
 ${C.faqBlock(p.faqs, `أسئلة حول ${p.keyword}`)}
 ${C.relatedBlock([
@@ -362,7 +367,7 @@ ${C.ctaBlock()}`;
 function simplePage(key, parentCrumbs = [HOME]) {
   const p = core[key];
   const crumbs = [...parentCrumbs, { name: p.crumb, path: p.path }];
-  const body = `${C.hero({ h1: p.h1, lead: p.lead, crumbs })}
+  const body = `${C.hero({ h1: p.h1, lead: p.lead, crumbs, summary: SUMMARIES.core[key] })}
 <section class="section"><div class="container max-w-4xl">${C.contentBody(p.sections)}</div></section>
 ${p.faqs ? C.faqBlock(p.faqs, p.faqTitle) : ''}
 ${C.ctaBlock()}`;
@@ -374,7 +379,7 @@ ${C.ctaBlock()}`;
 /** Commercial landing pages (/prices/, /best-…/, /cheapest-…/) — content in src/content/landing.js. */
 function landingPage(p) {
   const crumbs = [HOME, { name: p.crumb, path: p.path }];
-  const body = `${C.hero({ h1: p.h1, lead: p.lead, crumbs })}
+  const body = `${C.hero({ h1: p.h1, lead: p.lead, crumbs, summary: must(SUMMARIES.landing[p.key], `summary for ${p.key}`) })}
 <section class="section"><div class="container max-w-4xl">${C.contentBody(p.sections)}</div></section>
 ${C.faqBlock(p.faqs, p.faqTitle)}
 ${C.relatedBlock([{ title: 'اقرأ أيضًا', links: p.related.map(([href, text]) => ({ href, text })) }], 'صفحات تساعدك على القرار')}
@@ -402,7 +407,7 @@ function contactPage() {
   const options = services.map((s) => `<option>${esc(s.name)}</option>`).join('') + '<option>نقل العفش خارج الرياض</option><option>أخرى</option>';
   const field = (id, label, input) => `<div><label for="${id}" class="mb-1.5 block text-sm font-bold text-brand-900">${label}</label>${input}</div>`;
   const inputCls = 'block w-full rounded-xl border border-slate-300/90 bg-slate-50/40 px-4 py-3 text-base transition-colors focus:border-brand-600 focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-200';
-  const body = `${C.hero({ h1: p.h1, lead: p.lead, crumbs })}
+  const body = `${C.hero({ h1: p.h1, lead: p.lead, crumbs, summary: { facts: false, lines: [`تواصل معنا في أي وقت، فنحن نعمل 24 ساعة: اتصال أو واتساب على <a class="font-bold text-brand-700 underline" href="${C.phoneHref}" dir="ltr">${esc(C.phoneLabel)}</a>.`, 'أرسل صور القطع وموقعي التحميل والتنزيل لتصلك تسعيرة مبدئية، والسعر النهائي في معاينة مجانية.', 'تبدأ الأسعار من 200 ريال حسب الكمية، وعلى العفش ضمان كامل.'] } })}
 <section class="section bg-section-warm"><div class="container grid gap-12 lg:grid-cols-[1fr_1.3fr]">
   <div>
     <h2 class="text-2xl">وسائل التواصل</h2>

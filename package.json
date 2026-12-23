@@ -8,7 +8,8 @@
     "build:css": "tailwindcss -c tailwind.config.js -i src/assets/css/input.css -o assets/css/output.css --minify",
     "audit": "node scripts/audit.js",
     "check": "npm run build && npm run audit",
-    "serve": "node scripts/serve.js"
+    "serve": "node scripts/serve.js",
+    "indexnow": "node scripts/indexnow.js"
   },
   "devDependencies": {
     "@fontsource/cairo": "^5.3.1",
